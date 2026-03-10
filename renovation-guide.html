@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RénoGuide Pro — Votre Guide de Rénovation DTU</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FDFAF5;
+    --charcoal: #1C1C1E;
+    --dark: #0F0F10;
+    --gold: #C9933A;
+    --gold-light: #E8B860;
+    --gold-pale: #F5E8CC;
+    --rust: #B84C2E;
+    --sage: #5A7A5C;
+    --slate: #4A5568;
+    --border: rgba(201,147,58,0.25);
+    --shadow: 0 4px 32px rgba(15,15,16,0.12);
+    --shadow-lg: 0 16px 64px rgba(15,15,16,0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: inherit;
+  }
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: var(--charcoal);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--charcoal);
+    letter-spacing: -0.01em;
+  }
+  .logo-text span { color: var(--gold); }
+  nav { display: flex; align-items: center; gap: 8px; }
+  .nav-btn {
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem; font-weight: 500;
+    cursor: pointer; border: none;
+    transition: all 0.2s;
+  }
+  .nav-btn.ghost {
+    background: transparent; color: var(--charcoal);
+  }
+  .nav-btn.ghost:hover { background: var(--gold-pale); }
+  .nav-btn.primary {
+    background: var(--charcoal); color: var(--cream);
+  }
+  .nav-btn.primary:hover { background: var(--gold); color: var(--charcoal); }
+  .user-badge {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 14px;
+    background: var(--gold-pale);
+    border-radius: 20px;
+    font-size: 0.8rem; font-weight: 600;
+    color: var(--charcoal);
+    border: 1px solid var(--border);
+  }
+  .user-badge .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .user-badge .dot.pro { background: var(--gold); }
+  .user-badge .dot.free { background: var(--sage); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 140px 32px 80px;
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px;
+    background: var(--charcoal);
+    border-radius: 20px;
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--gold-light); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    font-weight: 900; line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero p {
+    font-size: 1.05rem; color: var(--slate);
+    line-height: 1.7; margin-bottom: 36px;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-xl {
+    padding: 14px 32px;
+    border-radius: 8px; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: all 0.25s;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-xl.primary {
+    background: var(--charcoal); color: var(--cream);
+    box-shadow: 0 4px 16px rgba(15,15,16,0.3);
+  }
+  .btn-xl.primary:hover {
+    background: var(--gold); color: var(--charcoal);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,147,58,0.4);
+  }
+  .btn-xl.outline {
+    background: transparent; color: var(--charcoal);
+    border: 2px solid var(--charcoal);
+  }
+  .btn-xl.outline:hover { background: var(--charcoal); color: var(--cream); }
+
+  .hero-visual {
+    position: relative;
+    display: flex; justify-content: center;
+  }
+  .hero-card {
+    background: var(--charcoal);
+    border-radius: 20px;
+    padding: 32px;
+    width: 100%; max-width: 380px;
+    box-shadow: var(--shadow-lg);
+    position: relative; overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(201,147,58,0.3), transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--gold-light);
+    margin-bottom: 20px; font-weight: 600;
+  }
+  .progress-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .progress-item:last-child { border-bottom: none; }
+  .progress-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: rgba(201,147,58,0.15);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .progress-info { flex: 1; }
+  .progress-name { font-size: 0.8rem; color: #E0E0E0; font-weight: 500; }
+  .progress-bar-wrap {
+    height: 4px; background: rgba(255,255,255,0.1);
+    border-radius: 2px; margin-top: 6px;
+  }
+  .progress-bar {
+    height: 4px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+  .progress-pct { font-size: 0.75rem; color: var(--gold-light); font-weight: 600; }
+
+  /* ── STATS ── */
+  .stats-bar {
+    background: var(--charcoal);
+    padding: 40px 32px;
+  }
+  .stats-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 0 24px;
+    border-right: 1px solid rgba(201,147,58,0.2);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 900;
+    color: var(--gold-light);
+    display: block;
+  }
+  .stat-label { font-size: 0.8rem; color: rgba(245,240,232,0.6); margin-top: 4px; }
+
+  /* ── PRICING ── */
+  .section { padding: 80px 32px; max-width: 1200px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-tag {
+    display: inline-block;
+    padding: 5px 16px;
+    background: var(--gold-pale);
+    border-radius: 20px;
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--gold); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 900; line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--slate);
+    margin-top: 12px; max-width: 560px; margin-left: auto; margin-right: auto;
+    line-height: 1.7;
+  }
+
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; align-items: start;
+  }
+  .price-card {
+    background: var(--warm-white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 36px 28px;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .price-card.featured {
+    background: var(--charcoal);
+    color: var(--cream);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px var(--gold), var(--shadow-lg);
+    transform: scale(1.03);
+  }
+  .price-card.featured:hover { transform: scale(1.03) translateY(-4px); }
+  .price-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--charcoal);
+    font-size: 0.7rem; font-weight: 700;
+    padding: 4px 16px; border-radius: 20px;
+    letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  }
+  .price-plan {
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .price-card.featured .price-plan { color: var(--gold-light); }
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900; line-height: 1;
+    color: var(--charcoal);
+  }
+  .price-card.featured .price-amount { color: var(--cream); }
+  .price-amount span { font-size: 1rem; font-family: 'DM Sans', sans-serif; font-weight: 400; }
+  .price-desc {
+    font-size: 0.85rem; color: var(--slate); margin-top: 8px; margin-bottom: 24px;
+    line-height: 1.5;
+  }
+  .price-card.featured .price-desc { color: rgba(245,240,232,0.65); }
+  .price-divider {
+    height: 1px; background: var(--border); margin-bottom: 24px;
+  }
+  .price-card.featured .price-divider { background: rgba(201,147,58,0.25); }
+  .feature-list { list-style: none; margin-bottom: 28px; }
+  .feature-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.875rem; padding: 7px 0;
+    color: var(--charcoal);
+    line-height: 1.5;
+  }
+  .price-card.featured .feature-list li { color: rgba(245,240,232,0.85); }
+  .feature-list li .check {
+    flex-shrink: 0; width: 18px; height: 18px;
+    background: rgba(90,122,92,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: var(--sage); margin-top: 1px;
+  }
+  .price-card.featured .feature-list li .check {
+    background: rgba(201,147,58,0.2); color: var(--gold-light);
+  }
+  .feature-list li .lock {
+    flex-shrink: 0; width: 18px; height: 18px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.05);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: #999; margin-top: 1px;
+  }
+  .price-cta {
+    width: 100%; padding: 13px;
+    border-radius: 8px; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .price-cta.dark { background: var(--charcoal); color: var(--cream); }
+  .price-cta.dark:hover { background: var(--gold); color: var(--charcoal); }
+  .price-cta.gold { background: var(--gold); color: var(--charcoal); }
+  .price-cta.gold:hover { background: var(--gold-light); }
+  .price-cta.outline {
+    background: transparent; color: var(--charcoal);
+    border: 2px solid rgba(201,147,58,0.4);
+  }
+  .price-cta.outline:hover { border-color: var(--charcoal); background: var(--charcoal); color: var(--cream); }
+
+  /* ── CATEGORIES ── */
+  .categories-wrap { padding: 0 32px 80px; max-width: 1200px; margin: 0 auto; }
+  .cat-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+  .cat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900; letter-spacing: -0.02em;
+  }
+  .filter-tabs { display: flex; gap: 8px; }
+  .filter-tab {
+    padding: 7px 18px; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; border: none;
+    transition: all 0.2s;
+    background: transparent; color: var(--slate);
+    border: 1px solid transparent;
+  }
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--charcoal); color: var(--cream);
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+
+  .cat-card {
+    background: var(--warm-white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .cat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .cat-card.locked { opacity: 0.85; }
+  .cat-card-top {
+    padding: 24px 24px 0;
+    display: flex; align-items: flex-start; justify-content: space-between;
+  }
+  .cat-emoji-wrap {
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+  }
+  .cat-lock {
+    display: flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 12px;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .cat-lock.free { background: rgba(90,122,92,0.12); color: var(--sage); }
+  .cat-lock.pro { background: rgba(201,147,58,0.12); color: var(--gold); }
+  .cat-body { padding: 16px 24px 24px; }
+  .cat-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    margin-bottom: 6px; letter-spacing: -0.01em;
+  }
+  .cat-dtu {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--gold);
+    background: var(--gold-pale);
+    padding: 2px 8px; border-radius: 4px;
+    display: inline-block; margin-bottom: 10px;
+    border: 1px solid rgba(201,147,58,0.2);
+  }
+  .cat-desc {
+    font-size: 0.82rem; color: var(--slate);
+    line-height: 1.6; margin-bottom: 16px;
+  }
+  .cat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 0.7rem; font-weight: 500;
+    background: var(--gold-pale);
+    color: var(--charcoal);
+    border: 1px solid var(--border);
+  }
+  .cat-footer {
+    padding: 14px 24px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cat-chapters { font-size: 0.75rem; color: var(--slate); }
+  .cat-chapters strong { color: var(--charcoal); }
+  .cat-arrow {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: var(--charcoal); color: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; transition: background 0.2s;
+  }
+  .cat-card:hover .cat-arrow { background: var(--gold); color: var(--charcoal); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(15,15,16,0.7);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--warm-white);
+    border-radius: 20px;
+    width: 100%; max-width: 760px;
+    max-height: 85vh;
+    overflow-y: auto;
+    transform: translateY(20px); transition: transform 0.3s;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-top {
+    padding: 32px 32px 0;
+    display: flex; align-items: flex-start; justify-content: space-between;
+  }
+  .modal-close {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--cream); border: 1px solid var(--border);
+    cursor: pointer; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--charcoal);
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: var(--charcoal); color: var(--cream); }
+  .modal-body { padding: 24px 32px 32px; }
+  .modal-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 16px; margin-top: 24px;
+    color: var(--charcoal);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .modal-section-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ── SCHEMA SVG CARD ── */
+  .schema-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .schema-card h4 {
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--charcoal); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .schema-card h4 span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--gold);
+    background: var(--gold-pale); padding: 2px 8px; border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  /* DTU Rules */
+  .dtu-rule {
+    display: flex; gap: 12px; padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .dtu-rule:last-child { border-bottom: none; }
+  .rule-num {
+    width: 24px; height: 24px; flex-shrink: 0;
+    background: var(--charcoal); color: var(--gold-light);
+    border-radius: 6px;
+    font-size: 0.7rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    margin-top: 1px;
+  }
+  .rule-text { font-size: 0.82rem; color: var(--charcoal); line-height: 1.55; }
+  .rule-text strong { color: var(--rust); }
+
+  /* TIPS */
+  .tip-box {
+    background: rgba(201,147,58,0.08);
+    border: 1px solid rgba(201,147,58,0.25);
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 8px 0;
+    font-size: 0.82rem; color: var(--charcoal); line-height: 1.6;
+  }
+  .tip-box strong { color: var(--gold); }
+
+  .warn-box {
+    background: rgba(184,76,46,0.07);
+    border: 1px solid rgba(184,76,46,0.2);
+    border-left: 3px solid var(--rust);
+    border-radius: 8px;
+    padding: 12px 16px; margin: 8px 0;
+    font-size: 0.82rem; color: var(--charcoal); line-height: 1.6;
+  }
+  .warn-box strong { color: var(--rust); }
+
+  /* ── AUTH MODAL ── */
+  .auth-modal-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    background: rgba(15,15,16,0.75);
+    backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .auth-modal-overlay.open { opacity: 1; pointer-events: all; }
+  .auth-modal {
+    background: var(--warm-white);
+    border-radius: 20px; width: 100%; max-width: 460px;
+    padding: 40px; box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    transform: scale(0.96); transition: transform 0.3s;
+  }
+  .auth-modal-overlay.open .auth-modal { transform: scale(1); }
+  .auth-tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 28px; }
+  .auth-tab {
+    flex: 1; padding: 10px; text-align: center;
+    font-size: 0.875rem; font-weight: 600;
+    cursor: pointer; border: none; background: none;
+    color: var(--slate); border-bottom: 2px solid transparent;
+    margin-bottom: -2px; transition: all 0.2s;
+  }
+  .auth-tab.active { color: var(--charcoal); border-bottom-color: var(--gold); }
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; }
+  .form-input {
+    width: 100%; padding: 11px 14px;
+    border: 1px solid var(--border); border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    background: var(--cream); color: var(--charcoal);
+    outline: none; transition: border 0.2s;
+  }
+  .form-input:focus { border-color: var(--gold); }
+  .form-submit {
+    width: 100%; padding: 13px;
+    background: var(--charcoal); color: var(--cream);
+    border: none; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; margin-top: 8px; transition: background 0.2s;
+  }
+  .form-submit:hover { background: var(--gold); color: var(--charcoal); }
+  .auth-or {
+    text-align: center; font-size: 0.75rem; color: var(--slate);
+    margin: 16px 0; position: relative;
+  }
+  .auth-or::before, .auth-or::after {
+    content: ''; position: absolute; top: 50%;
+    width: calc(50% - 24px); height: 1px; background: var(--border);
+  }
+  .auth-or::before { left: 0; } .auth-or::after { right: 0; }
+
+  /* ── PAYMENT MODAL ── */
+  .pay-plan-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  .pay-plan {
+    border: 2px solid var(--border); border-radius: 10px;
+    padding: 16px; cursor: pointer; transition: all 0.2s;
+  }
+  .pay-plan.selected { border-color: var(--gold); background: var(--gold-pale); }
+  .pay-plan-name { font-weight: 700; font-size: 0.875rem; margin-bottom: 4px; }
+  .pay-plan-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900; color: var(--charcoal);
+  }
+  .pay-plan-price span { font-size: 0.75rem; font-family: 'DM Sans', sans-serif; font-weight: 400; color: var(--slate); }
+  .pay-plan-save { font-size: 0.7rem; color: var(--sage); font-weight: 600; margin-top: 4px; }
+  .card-input-wrap { position: relative; margin-bottom: 14px; }
+  .card-icon {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    font-size: 18px;
+  }
+  .pay-secure {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 0.75rem; color: var(--slate); margin-top: 12px;
+  }
+
+  /* ── TUTO STEP CARD ── */
+  .ch-card-type-badge.tuto { background: rgba(139,105,20,0.12); color: #8B6914; }
+
+  .tuto-step {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .tuto-step:last-child { border-bottom: none; }
+
+  .tuto-step-left {
+    display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 44px;
+  }
+  .tuto-step-emoji {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: var(--gold-pale); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .tuto-step-line {
+    width: 2px; flex: 1; min-height: 16px;
+    background: var(--border); margin-top: 6px;
+  }
+  .tuto-step:last-child .tuto-step-line { display: none; }
+
+  .tuto-step-right { flex: 1; padding-top: 4px; }
+  .tuto-step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 3px;
+  }
+  .tuto-step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem; font-weight: 800;
+    color: var(--charcoal); margin-bottom: 6px; line-height: 1.25;
+  }
+  .tuto-step-text {
+    font-size: 0.83rem; color: var(--slate); line-height: 1.7;
+  }
+  .tuto-step-text strong { color: var(--charcoal); font-weight: 700; }
+
+  /* ── CHAPTER LAYOUT — MOBILE FIRST ── */
+
+  /* Modal full-screen sur mobile */
+  @media (max-width: 700px) {
+    .modal-overlay { padding: 0; align-items: flex-end; }
+    .modal {
+      border-radius: 24px 24px 0 0;
+      max-height: 94vh;
+      max-width: 100%;
+    }
+  }
+
+  /* Header catégorie dans la modale */
+  .ch-modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 20px 0;
+    position: sticky; top: 0; z-index: 10;
+    background: var(--warm-white);
+  }
+  .ch-modal-back {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: var(--cream); border: 1px solid var(--border);
+    cursor: pointer; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--charcoal); transition: background 0.2s; flex-shrink: 0;
+  }
+  .ch-modal-back:hover { background: var(--charcoal); color: var(--cream); }
+  .ch-modal-title-wrap { flex: 1; margin: 0 12px; min-width: 0; }
+  .ch-modal-cat-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 800;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ch-modal-subtitle { font-size: 0.72rem; color: var(--slate); margin-top: 1px; }
+
+  /* Barre de progression globale */
+  .ch-global-progress {
+    padding: 12px 20px 0;
+  }
+  .ch-global-bar-track {
+    height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;
+  }
+  .ch-global-bar-fill {
+    height: 6px; border-radius: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+  .ch-global-bar-labels {
+    display: flex; justify-content: space-between;
+    margin-top: 5px; font-size: 0.68rem; color: var(--slate);
+    font-family: 'DM Mono', monospace;
+  }
+  .ch-global-bar-labels span:last-child { color: var(--gold); font-weight: 600; }
+
+  /* Pill navigation chapitres (scroll horizontal) */
+  .ch-pills-wrap {
+    padding: 14px 20px 0;
+    overflow-x: auto; display: flex; gap: 8px;
+    scrollbar-width: none; -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ch-pills-wrap::-webkit-scrollbar { display: none; }
+  .ch-pill {
+    flex-shrink: 0;
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: var(--cream);
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--slate); cursor: pointer;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .ch-pill:hover { border-color: var(--gold); color: var(--charcoal); }
+  .ch-pill.active {
+    background: var(--charcoal); color: var(--cream);
+    border-color: var(--charcoal);
+  }
+  .ch-pill.done:not(.active) {
+    border-color: var(--sage); color: var(--sage);
+    background: rgba(90,122,92,0.07);
+  }
+  .ch-pill .pill-check { font-size: 10px; }
+
+  /* Carte chapitre principale */
+  .ch-card-outer {
+    padding: 16px 20px 0;
+    position: relative;
+  }
+  .ch-card {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(15,15,16,0.07);
+    min-height: 340px;
+    animation: chCardIn 0.3s cubic-bezier(.4,0,.2,1) both;
+  }
+  @keyframes chCardIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .ch-card-band {
+    height: 6px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+  .ch-card-body { padding: 20px; }
+  .ch-card-type-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .ch-card-type-badge.intro  { background: rgba(52,152,219,0.1);  color: #2980B9; }
+  .ch-card-type-badge.schema { background: rgba(201,147,58,0.12); color: var(--gold); }
+  .ch-card-type-badge.rule   { background: rgba(184,76,46,0.1);   color: var(--rust); }
+  .ch-card-type-badge.tip    { background: rgba(90,122,92,0.12);  color: var(--sage); }
+  .ch-card-type-badge.warn   { background: rgba(184,76,46,0.1);   color: var(--rust); }
+  .ch-card-type-badge.check  { background: rgba(90,122,92,0.12);  color: var(--sage); }
+
+  .ch-card-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 900;
+    letter-spacing: -0.02em; line-height: 1.2;
+    margin-bottom: 14px; color: var(--charcoal);
+  }
+  .ch-card-body p {
+    font-size: 0.88rem; color: var(--slate); line-height: 1.75;
+  }
+
+  /* Règle DTU — style carte mobile */
+  .ch-rule-card {
+    background: var(--cream);
+    border-radius: 14px; padding: 16px;
+    border: 1px solid var(--border);
+    margin-bottom: 0;
+  }
+  .ch-rule-number {
+    width: 32px; height: 32px; border-radius: 10px;
+    background: var(--charcoal); color: var(--gold-light);
+    font-family: 'DM Mono', monospace; font-size: 0.85rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+  }
+  .ch-rule-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 800; margin-bottom: 10px;
+    color: var(--charcoal);
+  }
+  .ch-rule-body {
+    font-size: 0.85rem; color: var(--slate); line-height: 1.7;
+  }
+  .ch-rule-body strong { color: var(--rust); font-weight: 700; }
+
+  /* Conseil / Alerte mobile */
+  .ch-tip-mobile {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(201,147,58,0.07);
+    border-radius: 14px; padding: 16px;
+    border: 1px solid rgba(201,147,58,0.2);
+    margin-bottom: 10px;
+  }
+  .ch-tip-mobile .tip-ico {
+    font-size: 22px; flex-shrink: 0; margin-top: 1px;
+  }
+  .ch-tip-mobile p { font-size: 0.85rem; color: var(--charcoal); line-height: 1.65; }
+  .ch-warn-mobile {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(184,76,46,0.06);
+    border-radius: 14px; padding: 16px;
+    border: 1px solid rgba(184,76,46,0.2);
+    margin-bottom: 10px;
+  }
+  .ch-warn-mobile p { font-size: 0.85rem; color: var(--charcoal); line-height: 1.65; }
+
+  /* Checklist mobile */
+  .ch-checklist-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 13px 0; border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .ch-checklist-item:last-child { border-bottom: none; }
+  .ch-checkbox {
+    width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0;
+    border: 2px solid var(--border); background: white;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; font-size: 12px;
+  }
+  .ch-checklist-item.checked .ch-checkbox {
+    background: var(--sage); border-color: var(--sage); color: white;
+  }
+  .ch-checklist-item.checked .ch-check-label { text-decoration: line-through; color: var(--slate); opacity: 0.6; }
+  .ch-check-label { font-size: 0.83rem; font-weight: 500; color: var(--charcoal); line-height: 1.4; }
+
+  /* Nav bottom sticky */
+  .ch-bottom-nav {
+    position: sticky; bottom: 0;
+    background: var(--warm-white);
+    border-top: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 16px;
+  }
+  .ch-btn-prev, .ch-btn-next {
+    height: 48px; border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; border: none;
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .ch-btn-prev {
+    width: 48px; background: var(--cream); color: var(--charcoal);
+    border: 1.5px solid var(--border); flex-shrink: 0;
+  }
+  .ch-btn-prev:hover:not(:disabled) { background: var(--charcoal); color: var(--cream); border-color: var(--charcoal); }
+  .ch-btn-prev:disabled { opacity: 0.25; cursor: not-allowed; }
+  .ch-btn-next {
+    flex: 1; background: var(--charcoal); color: var(--cream);
+  }
+  .ch-btn-next:hover { background: var(--gold); color: var(--charcoal); }
+  .ch-btn-next.done-btn { background: var(--sage); color: white; }
+
+  /* ── LOCK OVERLAY ── */
+  .lock-overlay {
+    background: linear-gradient(0deg, rgba(15,15,16,0.9) 0%, rgba(15,15,16,0.5) 60%, transparent 100%);
+    border-radius: 0 0 16px 16px;
+    padding: 40px 24px 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    text-align: center;
+  }
+  .lock-icon { font-size: 32px; margin-bottom: 12px; }
+  .lock-msg { color: var(--cream); font-size: 0.875rem; font-weight: 500; margin-bottom: 14px; line-height: 1.5; }
+  .lock-btn {
+    padding: 10px 24px; background: var(--gold); color: var(--charcoal);
+    border: none; border-radius: 8px; font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .lock-btn:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 60px 32px 32px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+  .footer-brand {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .footer-brand-icon {
+    width: 34px; height: 34px; border-radius: 7px;
+    background: var(--gold); display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--cream);
+  }
+  .footer-brand-name span { color: var(--gold-light); }
+  .footer-tagline { font-size: 0.8rem; color: rgba(245,240,232,0.5); line-height: 1.6; }
+  .footer-col-title {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 8px; }
+  .footer-links a {
+    font-size: 0.82rem; color: rgba(245,240,232,0.55);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-bottom {
+    border-top: 1px solid rgba(201,147,58,0.15);
+    padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-copy { font-size: 0.75rem; color: rgba(245,240,232,0.35); }
+  .footer-badges { display: flex; gap: 8px; }
+  .footer-badge {
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 0.7rem; font-weight: 600;
+    background: rgba(201,147,58,0.1); color: var(--gold-light);
+    border: 1px solid rgba(201,147,58,0.15);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 120px 20px 60px; }
+    .hero-visual { display: none; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .stat-item { border-right: none; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .price-card.featured { transform: none; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .categories-grid { grid-template-columns: 1fr; }
+    .cat-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+  @media (max-width: 600px) {
+    header { padding: 0 16px; }
+    nav .nav-btn.ghost { display: none; }
+    .section { padding: 60px 16px; }
+    .categories-wrap { padding: 0 16px 60px; }
+    .modal-body { padding: 16px 20px 24px; }
+    .modal-top { padding: 24px 20px 0; }
+    .footer-top { grid-template-columns: 1fr; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUp 0.7s ease both; }
+  .hero > *:nth-child(2) { animation-delay: 0.1s; }
+  .hero > *:nth-child(3) { animation-delay: 0.2s; }
+  .hero-card { animation: fadeUp 0.7s ease 0.3s both; }
+
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 500;
+    background: var(--charcoal); color: var(--cream);
+    padding: 14px 20px; border-radius: 10px;
+    font-size: 0.875rem; font-weight: 500;
+    border-left: 3px solid var(--gold);
+    box-shadow: var(--shadow-lg);
+    transform: translateX(120%); transition: transform 0.4s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .toast.show { transform: translateX(0); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#" onclick="showHome()">
+    <div class="logo-icon">🏗️</div>
+    <span class="logo-text">Réno<span>Guide</span> Pro</span>
+  </a>
+  <nav id="nav-area">
+    <button class="nav-btn ghost" onclick="showPricing()">Tarifs</button>
+    <button class="nav-btn ghost" onclick="openAuth('login')">Connexion</button>
+    <button class="nav-btn primary" onclick="openAuth('register')">Commencer gratuitement</button>
+  </nav>
+</header>
+
+<!-- HOME PAGE -->
+<div id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-tag">✦ Conforme aux DTU français</div>
+      <h1>Rénover<br>comme un <em>pro</em>,<br>même débutant.</h1>
+      <p>Guides étape par étape, schémas techniques, règles DTU expliquées simplement. Tout ce qu'il faut pour rénover votre maison en toute confiance.</p>
+      <div class="hero-actions">
+        <button class="btn-xl primary" onclick="openAuth('register')">🚀 Accès gratuit — C'est parti</button>
+        <button class="btn-xl outline" onclick="document.getElementById('categories-section').scrollIntoView({behavior:'smooth'})">Voir les guides</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-title">📊 Votre progression</div>
+        <div class="progress-item">
+          <div class="progress-icon">🏚️</div>
+          <div class="progress-info">
+            <div class="progress-name">Démolition & Préparation</div>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:80%"></div></div>
+          </div>
+          <div class="progress-pct">80%</div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-icon">🧱</div>
+          <div class="progress-info">
+            <div class="progress-name">Cloisons & Placo</div>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:45%"></div></div>
+          </div>
+          <div class="progress-pct">45%</div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-icon">🚿</div>
+          <div class="progress-info">
+            <div class="progress-name">Plomberie</div>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:20%"></div></div>
+          </div>
+          <div class="progress-pct">20%</div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-icon">⚡</div>
+          <div class="progress-info">
+            <div class="progress-name">Électricité</div>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:10%"></div></div>
+          </div>
+          <div class="progress-pct">10%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-num">11</span>
+        <div class="stat-label">Catégories de travaux</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">47+</span>
+        <div class="stat-label">DTU référencés</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">120+</span>
+        <div class="stat-label">Schémas techniques</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">12k+</span>
+        <div class="stat-label">Rénovateurs accompagnés</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="categories-wrap" id="categories-section">
+    <div class="cat-header">
+      <div class="cat-title">Les guides de rénovation</div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterCats('all',this)">Tous</button>
+        <button class="filter-tab" onclick="filterCats('free',this)">Gratuits</button>
+        <button class="filter-tab" onclick="filterCats('pro',this)">Pro</button>
+      </div>
+    </div>
+    <div class="categories-grid" id="cat-grid"></div>
+  </div>
+
+</div>
+
+<!-- PRICING PAGE -->
+<div id="page-pricing" style="display:none;">
+  <div class="section" style="padding-top:120px;">
+    <div class="section-header">
+      <div class="section-tag">Tarifs</div>
+      <h2 class="section-title">Simple, transparent, sans surprise</h2>
+      <p class="section-sub">Accédez aux guides de base gratuitement, ou débloquez l'intégralité des schémas DTU et contenus Pro.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <div class="price-plan">Gratuit</div>
+        <div class="price-amount">0€ <span>/ mois</span></div>
+        <div class="price-desc">Parfait pour découvrir l'application et commencer à vous préparer.</div>
+        <div class="price-divider"></div>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> 3 catégories complètes (Démolition, Peinture, Revêtement sol)</li>
+          <li><span class="check">✓</span> Schémas de base inclus</li>
+          <li><span class="check">✓</span> Règles DTU essentielles</li>
+          <li><span class="check">✓</span> Checklist de préparation</li>
+          <li><span class="lock">🔒</span> Catégories Électricité, Plomberie…</li>
+          <li><span class="lock">🔒</span> Schémas techniques avancés</li>
+          <li><span class="lock">🔒</span> Calculateurs de matériaux</li>
+        </ul>
+        <button class="price-cta outline" onclick="openAuth('register')">Commencer gratuitement</button>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-badge">⭐ Le plus populaire</div>
+        <div class="price-plan">Pro Mensuel</div>
+        <div class="price-amount">9<span>,90€ / mois</span></div>
+        <div class="price-desc">Accès complet à toutes les catégories, schémas HD et calculateurs.</div>
+        <div class="price-divider"></div>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> Toutes les 11 catégories débloquées</li>
+          <li><span class="check">✓</span> 120+ schémas techniques HD</li>
+          <li><span class="check">✓</span> Tous les DTU référencés et expliqués</li>
+          <li><span class="check">✓</span> Calculateurs quantitatifs (m², matériaux)</li>
+          <li><span class="check">✓</span> Checklist imprimable par projet</li>
+          <li><span class="check">✓</span> Mises à jour DTU incluses</li>
+          <li><span class="check">✓</span> Support prioritaire</li>
+        </ul>
+        <button class="price-cta gold" onclick="openPayment('monthly')">S'abonner — 9,90€/mois</button>
+      </div>
+
+      <div class="price-card">
+        <div class="price-plan">Pro Annuel</div>
+        <div class="price-amount">79<span>€ / an</span></div>
+        <div class="price-desc">Économisez 40€ par rapport au mensuel. Idéal pour un projet de rénovation complet.</div>
+        <div class="price-divider"></div>
+        <ul class="feature-list">
+          <li><span class="check">✓</span> Tout ce qui est inclus dans Pro Mensuel</li>
+          <li><span class="check">✓</span> 2 mois offerts</li>
+          <li><span class="check">✓</span> Téléchargement PDF des guides</li>
+          <li><span class="check">✓</span> Accès hors-ligne</li>
+          <li><span class="check">✓</span> Badge "Rénovateur Certifié"</li>
+          <li><span class="check">✓</span> Accès anticipé aux nouveaux guides</li>
+          <li><span class="check">✓</span> 1 session Q&A avec un expert / trimestre</li>
+        </ul>
+        <button class="price-cta dark" onclick="openPayment('yearly')">S'abonner — 79€/an</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ <span id="toast-msg">Action réussie</span></div>
+
+<!-- CATEGORY MODAL -->
+<div class="modal-overlay" id="cat-modal" onclick="closeCatModal(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="auth-modal-overlay" id="auth-modal" onclick="closeAuthModal(event)">
+  <div class="auth-modal">
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Connexion</button>
+      <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Inscription</button>
+    </div>
+    <div id="auth-form-area"></div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="auth-modal-overlay" id="pay-modal" onclick="closePayModal(event)">
+  <div class="auth-modal" style="max-width:500px;">
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;margin-bottom:8px;">Passer à Pro 🚀</h2>
+    <p style="font-size:0.82rem;color:var(--slate);margin-bottom:24px;">Débloque toutes les catégories, schémas HD et calculateurs DTU.</p>
+    <div class="pay-plan-cards" id="pay-plans">
+      <div class="pay-plan selected" id="pp-monthly" onclick="selectPlan('monthly')">
+        <div class="pay-plan-name">Mensuel</div>
+        <div class="pay-plan-price">9,90€<span>/mois</span></div>
+      </div>
+      <div class="pay-plan" id="pp-yearly" onclick="selectPlan('yearly')">
+        <div class="pay-plan-name">Annuel</div>
+        <div class="pay-plan-price">79€<span>/an</span></div>
+        <div class="pay-plan-save">🎉 Économisez 40€</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" type="email" placeholder="votre@email.fr">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Numéro de carte</label>
+      <div class="card-input-wrap">
+        <input class="form-input" type="text" placeholder="4242 4242 4242 4242" style="padding-right:44px;">
+        <span class="card-icon">💳</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group">
+        <label class="form-label">Expiration</label>
+        <input class="form-input" type="text" placeholder="MM/AA">
+      </div>
+      <div class="form-group">
+        <label class="form-label">CVC</label>
+        <input class="form-input" type="text" placeholder="123">
+      </div>
+    </div>
+    <button class="form-submit" onclick="completePayment()">🔐 Payer & Activer Pro</button>
+    <div class="pay-secure">🔒 Paiement sécurisé — Résiliable à tout moment</div>
+    <div style="text-align:center;margin-top:12px;">
+      <button onclick="closePayModal()" style="background:none;border:none;font-size:0.8rem;color:var(--slate);cursor:pointer;">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <div class="footer-brand-icon">🏗️</div>
+          <span class="footer-brand-name">Réno<span>Guide</span> Pro</span>
+        </div>
+        <p class="footer-tagline">Le guide de rénovation conforme aux DTU français, conçu pour ceux qui construisent leur avenir de leurs propres mains.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Guides</div>
+        <ul class="footer-links">
+          <li><a href="#">Démolition</a></li>
+          <li><a href="#">Cloisons & Placo</a></li>
+          <li><a href="#">Carrelage</a></li>
+          <li><a href="#">Peinture & Enduit</a></li>
+          <li><a href="#">Isolation</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Pro</div>
+        <ul class="footer-links">
+          <li><a href="#">Plomberie</a></li>
+          <li><a href="#">Électricité</a></li>
+          <li><a href="#">Menuiseries</a></li>
+          <li><a href="#">Chauffage</a></li>
+          <li><a href="#">Couverture</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">À propos</div>
+        <ul class="footer-links">
+          <li><a href="#">Tarifs</a></li>
+          <li><a href="#">Blog réno</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 RénoGuide Pro. Tous droits réservés.</div>
+      <div class="footer-badges">
+        <span class="footer-badge">✦ DTU Certifié</span>
+        <span class="footer-badge">🇫🇷 Made in France</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════════════
+//  DATA
+// ═══════════════════════════════
+const CATEGORIES = [
+  {
+    id: 'demo', emoji: '🏚️', name: 'Démolition & Préparation',
+    dtu: 'Hors DTU / CCTP',
+    color: '#B84C2E', colorBg: 'rgba(184,76,46,0.1)',
+    free: true,
+    desc: 'Sécurisation du chantier, démontage des cloisons existantes, évacuation des gravats et préparation des surfaces avant travaux.',
+    chips: ['Sécurité chantier','Gravats','Amiante','Plomb','EPI'],
+    chapters: 8,
+    content: {
+      intro: "Avant tout chantier de rénovation, la phase de démolition et de préparation est cruciale. Elle conditionne la qualité de tous les travaux qui suivront.",
+      rules: [
+        { t: "Diagnostic obligatoire", d: "Avant démolition d'un bâtiment construit avant 1997, un <strong>diagnostic amiante ET plomb</strong> est obligatoire (Loi Grenelle II). Sanctionné par amende en cas d'absence." },
+        { t: "Permis de démolir", d: "Requis si la surface à démolir dépasse 20 m² en zone urbaine ou si le bâtiment est classé. À demander en mairie minimum 2 mois avant." },
+        { t: "Coupure des réseaux", d: "Couper <strong>eau, électricité et gaz</strong> avant toute démolition. Contacter EDF/GRDF pour une coupure officielle si nécessaire." },
+        { t: "Protection des zones hors travaux", d: "Protéger les sols, portes et escaliers avec films plastiques et cornières. Éviter la propagation de poussières vers les zones habitées." },
+        { t: "Tri des déchets", d: "Obligation légale de trier les déchets de chantier (béton, plâtre, bois, métal). Utiliser une benne agréée ou déchetterie professionnelle." },
+      ],
+      schemas: [
+        {
+          title: "Équipements de Protection Individuelle (EPI)", ref: "NF EN 361",
+          svg: `<svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:200px;">
+            <rect width="480" height="200" fill="#F5F0E8" rx="8"/>
+            ${epiSchema()}
+          </svg>`
+        },
+        {
+          title: "Plan de tri des déchets de chantier", ref: "Décret 2011-610",
+          svg: `<svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:160px;">
+            <rect width="480" height="160" fill="#F5F0E8" rx="8"/>
+            ${trashSchema()}
+          </svg>`
+        }
+      ],
+      tips: ["💡 Louez un aspirateur industriel HEPA pour capter les poussières fines lors des démolitions de plâtre ou béton.","⚠️ Ne jamais percer un mur porteur sans calcul de structure signé par un ingénieur ou architecte."],
+      warnings: ["🚨 En présence d'amiante friable, les travaux doivent être réalisés par une entreprise certifiée. Amende jusqu'à 75 000€ et prison en cas de violation."],
+      tuto: [
+        { emoji: "🔍", title: "Diagnostic préalable", text: "Avant de toucher quoi que ce soit, commandez un <strong>diagnostic amiante et plomb</strong> si votre logement date d'avant 1997. C'est obligatoire (~100-300€). Un diagnostiqueur certifié viendra prélever des échantillons. Attendez le rapport avant de commencer." },
+        { emoji: "🛡️", title: "Équipez-vous", text: "Achetez votre kit de protection : <strong>casque, lunettes, masque FFP2, gants, chaussures S3, combinaison jetable</strong>. Budget : 40-80€. Sans ça, ne commencez pas — les poussières de plâtre et béton sont dangereuses pour les poumons." },
+        { emoji: "⚡", title: "Coupez les réseaux", text: "Fermez la vanne générale d'eau, coupez le disjoncteur principal, et contactez GRDF si du gaz passe dans la zone. Collez un panneau sur chaque tableau. Vérifiez l'absence de tension avec un testeur avant de percer." },
+        { emoji: "🎬", title: "Protégez le reste", text: "Fermez les pièces non concernées avec du polyane scotché autour des portes. Posez du carton épais sur les sols à conserver. Enlevez ou couvrez les meubles. Cette étape vous évitera des heures de nettoyage." },
+        { emoji: "🔨", title: "Démolissez méthodiquement", text: "Commencez par les finitions : retirez les plinthes, baguettes, portes. Attaquez ensuite la cloison : coup de masse dans la plaque, tirez les plaques à la main. Découpez l'ossature à la cisaille. <strong>Ne frappez jamais un mur porteur sans avis structure.</strong>" },
+        { emoji: "🧹", title: "Évacuez et triez", text: "Triez les gravats : plâtre/BA13, métal, bois dans des bennes séparées. Louez une benne de 3 à 8m³ selon le volume. <strong>Ne jetez pas les gravats dans votre poubelle ordinaire</strong> — c'est interdit et amendable." },
+        { emoji: "🏗️", title: "Préparez les supports", text: "Une fois le gros démolié, ragréez les sols abîmés, rebouchez les trous avec du plâtre de rebouchage. Poncez les aspérités. Aspirez tout avant de poser un revêtement. Un support propre = travaux qui tiennent." }
+      ],
+    }
+  },
+  {
+    id: 'cloisons', emoji: '🧱', name: 'Cloisons & Placo',
+    dtu: 'DTU 25.41 / 25.42',
+    color: '#4A7B9D', colorBg: 'rgba(74,123,157,0.1)',
+    free: true,
+    desc: 'Pose de cloisons en plaques de plâtre sur ossature métallique ou bois, selon les prescriptions DTU 25.41 et 25.42.',
+    chips: ['Ossature BA13','Rail / Montant','Isolation','Bande à joint','Enduit'],
+    chapters: 12,
+    content: {
+      intro: "Le DTU 25.41 régit la réalisation des enduits intérieurs en plâtre, tandis que le DTU 25.42 couvre les plaques de plâtre sur ossature métallique. Ces normes sont indispensables pour un travail conforme.",
+      rules: [
+        { t: "Espacement des montants", d: "Les montants métalliques doivent être espacés de <strong>60 cm entre axes maximum</strong> pour des plaques standard (BA13). En 40 cm pour les zones de fixation lourde." },
+        { t: "Jeu en pied de cloison", d: "Laisser un jeu de <strong>5 mm minimum</strong> entre le bas de la plaque et le sol fini, pour éviter la remontée d'humidité." },
+        { t: "Double plaquage", d: "En séparatif entre logements ou pour l'acoustique, un double plaquage (2 x BA13) est requis avec joints décalés de 40 cm minimum." },
+        { t: "Vissage des plaques", d: "Vis tous les <strong>30 cm sur montants</strong> et 15 cm sur rails haut/bas. Tête de vis à 10mm minimum du bord de plaque." },
+        { t: "Traitement des joints", d: "3 passes d'enduit minimum : finition + lissage + ponçage. La bande à joint doit être noyée dans la 1ère couche." },
+      ],
+      schemas: [
+        {
+          title: "Coupe verticale — Ossature métallique BA13", ref: "DTU 25.41 §4.2",
+          svg: `<svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:220px;">${placoSchema()}</svg>`
+        }
+      ],
+      tips: ["💡 Commencez toujours par tracer les rails au sol et au plafond au cordeau à poudre pour garantir l'aplomb.", "💡 Utilisez des vis phosphatées (noires) et non des vis zinguées pour le plâtre."],
+      warnings: ["🚨 Ne jamais coller directement des plaques sur des murs humides. Traiter d'abord l'humidité."],
+      tuto: [
+        { emoji: "📏", title: "Tracez votre cloison", text: "Avec un <strong>cordeau à poudre et un niveau laser</strong>, tracez la ligne au sol puis reportez-la au plafond et sur les murs. Une cloison mal tracée sera bancale pour toujours. Vérifiez l'équerre avec la règle des 3-4-5." },
+        { emoji: "🔧", title: "Fixez les rails", text: "Coupez les rails UW à la bonne longueur à la cisaille. Collez une <strong>bande résiliente</strong> sous le rail avant de le visser (ça évite les bruits). Vissez dans le sol tous les 60cm avec des chevilles adaptées au support." },
+        { emoji: "📐", title: "Posez les montants", text: "Insérez les montants CW dans les rails haut et bas. Espacez-les de <strong>60cm entre axes</strong>. Pas besoin de les visser, ils tiennent par friction. Doublez les montants de chaque côté des ouvertures de portes." },
+        { emoji: "🧱", title: "Vissez la première face", text: "Découpez vos plaques BA13 au cutter. Vissez côté par côté, vis tous les <strong>30cm sur les montants, 15cm sur les rails</strong>. Enfoncez légèrement les têtes sans percer le papier. Calez 5mm en bas." },
+        { emoji: "🌡️", title: "Installez l'isolant", text: "Glissez la laine de verre entre les montants. Elle se tient seule. Portez lunettes et gants : les fibres piquent. Coupez-la au cutter, face kraft vers l'intérieur chaud." },
+        { emoji: "🔨", title: "Fermez la seconde face", text: "Vissez la deuxième face en <strong>décalant les joints verticaux d'au moins 40cm</strong> par rapport à la première face. Les joints face à face créent un point de faiblesse." },
+        { emoji: "🖌️", title: "Bandez et enduisez", text: "Appliquez une 1ère couche d'enduit, noyez la bande à joint, lissez. Séchage 12h. 2ème couche en débordant 5cm de chaque côté. Poncez. 3ème couche finale, ponçage grain 120. Joints invisibles." }
+      ],
+    }
+  },
+  {
+    id: 'sol', emoji: '🪵', name: 'Revêtement de sol',
+    dtu: 'DTU 51.2 / 53.1 / 53.2',
+    color: '#6B5A3E', colorBg: 'rgba(107,90,62,0.1)',
+    free: true,
+    desc: 'Pose de parquet, stratifié, moquette ou PVC sur supports variés. Préparation des supports, ragréage et techniques de pose selon les DTU.',
+    chips: ['Ragréage','Parquet','Stratifié','PVC','Isolation phonique'],
+    chapters: 10,
+    content: {
+      intro: "La réussite d'un revêtement de sol tient à 80% à la qualité du support. Le DTU 53.1 (revêtements souples), DTU 51.2 (parquet) et DTU 53.2 (stratifiés) fixent les règles de l'art.",
+      rules: [
+        { t: "Planéité du support", d: "Le support doit présenter une planéité <strong>sous règle de 2m : maxi 5mm</strong> pour les revêtements collés, 2mm pour les stratifiés flottants." },
+        { t: "Humidité résiduelle", d: "Taux d'humidité de la chape ≤ <strong>3,5% CM (carbure de calcium)</strong>. Utiliser un hygromètre CM avant tout collage. Non respecté = décollements garantis." },
+        { t: "Ragréage obligatoire", d: "Toute surface présentant des irrégularités >2mm doit être ragréée avec un produit autolissant adapté (fibré pour zones humides)." },
+        { t: "Mise en température", d: "Le parquet doit être <strong>acclimaté 48h minimum</strong> dans la pièce à sa pose, emballages ouverts, pour éviter les gonflements." },
+        { t: "Joint de dilatation", d: "Joint de dilatation périphérique de <strong>8 à 12mm</strong> pour parquet et stratifié. Recouverts par la plinthe." },
+      ],
+      schemas: [
+        {
+          title: "Stratigraphie d'un sol — Pose flottante parquet", ref: "DTU 51.2 §3.4",
+          svg: `<svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:200px;">${solSchema()}</svg>`
+        }
+      ],
+      tips: ["💡 Sur plancher chauffant, choisir un parquet contrecolé (≤ 14mm) et attendre que la chape soit sèche depuis au moins 4 semaines.", "💡 Posez toujours le parquet perpendiculairement à la lumière principale de la pièce pour un effet visuel optimal."],
+      warnings: ["🚨 En milieu humide (salle de bain, cuisine), le parquet massif est déconseillé. Utiliser du PVC LVT ou carrelage."],
+      tuto: [
+        { emoji: "🔍", title: "Évaluez votre support", text: "Posez une règle de 2m sur le sol. Si vous voyez un jour de plus de <strong>5mm</strong>, ragréage obligatoire. Testez l'humidité : film plastique scotché 24h — si buée apparaît dessous, le sol est trop humide." },
+        { emoji: "🏗️", title: "Ragréez si nécessaire", text: "Mélangez le ragréage autolissant avec de l'eau selon les doses. Versez depuis le fond, étalez au débulleur. Il se nivelle seul. Attendez <strong>24h minimum</strong> avant de marcher, 48h avant de poser." },
+        { emoji: "🌡️", title: "Acclimatez vos lames", text: "Déposez les boîtes dans la pièce, <strong>emballages ouverts, 48h minimum</strong>. Température normale (18-22°C). Cette étape évite que le bois gonfle ou se rétracte après pose." },
+        { emoji: "📏", title: "Posez la sous-couche", text: "Déroulez la sous-couche en bandes jointives (pas superposées). Remontez de 1cm sur les murs. Elle réduit les bruits de pas et compense les micro-irrégularités du sol." },
+        { emoji: "🪵", title: "Démarrez la pose", text: "Commencez le long du mur le plus droit, avec un <strong>joint de dilatation de 8-12mm</strong> sur tout le pourtour. Emboîtez les lames avec un maillet et une cale. Décalez les joints de bout d'au moins 40cm entre rangs." },
+        { emoji: "✂️", title: "Coupez les lames", text: "Mesurez la dernière lame de chaque rang, marquez au crayon, coupez à la scie à onglets. Les chutes de plus de 30cm peuvent commencer le rang suivant." },
+        { emoji: "🪟", title: "Posez les plinthes", text: "Retirez les cales. Collez les plinthes au mur (pas au sol) pour couvrir le joint de dilatation. Coupez les angles à 45°. Finissez avec du mastic souple assorti." }
+      ],
+    }
+  },
+  {
+    id: 'carrelage', emoji: '🏛️', name: 'Carrelage sol & mural',
+    dtu: 'DTU 52.1 / 52.2',
+    color: '#5A7A5C', colorBg: 'rgba(90,122,92,0.1)',
+    free: false,
+    desc: 'Pose de carrelage céramique, grès cérame et faïence en intérieur. Préparation des supports, pose collée et joints selon DTU 52.1 et 52.2.',
+    chips: ['Colle C2','Joint époxy','Chape','ICTBA','Désolidarisation'],
+    chapters: 14,
+    content: {
+      intro: "Le DTU 52.1 (collage de revêtements céramiques) et le DTU 52.2 définissent les règles pour la pose de carrelage en intérieur. Le choix de la colle et du joint est aussi important que la pose elle-même.",
+      rules: [
+        { t: "Classe de colle selon usage", d: "Sol sec : colle C1T. Sol humide : colle C2TE (déformable). Douche / piscine : colle C2TES1 + étanchéité SPEC 1." },
+        { t: "Planéité du support", d: "Support plan à <strong>±5mm sous règle 2m</strong>. Défauts locaux ≤ 3mm. Le ragréage s'impose systématiquement sur anciens carrelages encollés." },
+        { t: "Joints de fractionnement", d: "Joints de fractionnement tous les <strong>25 m² ou 5m linéaires</strong> et dans les angles, couture de dallage, changement de support." },
+        { t: "Largeur des joints", d: "Joint ≥ 2mm pour carreaux ≤ 15cm. ≥ 3mm pour carreaux > 15cm. ≥ 5mm pour grands formats > 60cm." },
+        { t: "Temps ouvert de la colle", d: "Ne jamais poser au-delà du temps ouvert de la colle (généralement 20-30 min). Test du peigne frais sur le carreau : la colle doit couvrir ≥ 65% de la surface." },
+      ],
+      schemas: [
+        {
+          title: "Coupe carrelage mural — Système étanche douche", ref: "DTU 52.2 §5.3",
+          svg: `<svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:220px;">${carrelageSchema()}</svg>`
+        }
+      ],
+      tips: ["💡 Utilisez une règle de 2m et des cales à carreler pour maintenir l'alignement. Vérifiez tous les 3 rangs.", "💡 En périphérie, découpez toujours les carreaux à la scie carrelage à eau pour une coupe nette."],
+      warnings: ["🚨 Ne jamais poser sur un support fissuré actif. Traiter les fissures avant pose ou utiliser un désolidarisant."],
+      tuto: [
+        { emoji: "🔍", title: "Préparez le support", text: "Le support doit être <strong>propre, sec, solide et plan</strong>. Enlevez peinture, cire, ancienne colle. Si l'ancien carrelage est solide, vous pouvez carreler dessus. Sinon, décollez-le à la masse et au ciseau." },
+        { emoji: "📏", title: "Calepinez", text: "Trouvez le centre de la pièce : deux ficelles en croix. Le croisement = votre point de départ. Posez des carreaux à sec pour visualiser et éviter les petits bouts dans les coins visibles." },
+        { emoji: "🥣", title: "Préparez la colle", text: "Mélangez la colle avec de l'eau au malaxeur jusqu'à obtenir une pâte homogène. Attendez 5 min, remélangez. Préparez uniquement ce que vous pouvez poser en <strong>20-30 min max</strong>." },
+        { emoji: "🪣", title: "Étalez et posez", text: "Étalez la colle avec la truelle plate, puis peigner avec la truelle crantée. Posez le carreau en glissant légèrement. Appuyez fermement. Vérifiez que la colle couvre <strong>65% minimum</strong> de la surface." },
+        { emoji: "🔲", title: "Posez les croisillons", text: "Insérez des croisillons entre chaque carreau. Vérifiez l'alignement avec une règle tous les 3 rangs. Nettoyez les excès de colle dans les joints avant séchage." },
+        { emoji: "✂️", title: "Découpez les carreaux", text: "Mesurez avec précision, marquez au crayon. Utilisez une <strong>scie carrelage à eau</strong> pour les coupes droites. Pour les découpes autour de tuyaux, utilisez une pince à rompre ou une meuleuse." },
+        { emoji: "🕐", title: "Jointoyez", text: "Attendez <strong>24h</strong> avant de jointoyer. Appliquez le joint en diagonale avec une taloche. Nettoyez avec une éponge humide. Séchage 24h." }
+      ],
+    }
+  },
+  {
+    id: 'peinture', emoji: '🎨', name: 'Peinture & Enduit',
+    dtu: 'DTU 59.1 / 59.2',
+    color: '#9B59B6', colorBg: 'rgba(155,89,182,0.1)',
+    free: true,
+    desc: 'Application de peintures et enduits intérieurs. Préparation des supports, choix des produits et techniques d\'application selon DTU 59.1.',
+    chips: ['Enduit de lissage','Sous-couche','Finition','Lessivage','Ponçage'],
+    chapters: 9,
+    content: {
+      intro: "Le DTU 59.1 encadre les travaux de peinture intérieure. La qualité d'un travail de peinture dépend à 70% de la préparation du support.",
+      rules: [
+        { t: "Préparation du support", d: "Tout support doit être <strong>propre, sec, sain, cohérent et dépoussiéré</strong>. Les surfaces grasses ou cirées doivent être dégraissées et poncées." },
+        { t: "Lessivage obligatoire", d: "Les anciens supports peints doivent être lessivés avec un produit adapté (lessive Saint-Marc ou équivalent) avant application d'une nouvelle couche." },
+        { t: "Nombre de couches", d: "Minimum : 1 couche de fond (primaire) + 2 couches de finition. Sur plâtre neuf : prétraitement au fixateur avant primaire." },
+        { t: "Humidité du support", d: "Taux d'humidité du support ≤ <strong>3%</strong>. Respecter le délai de séchage entre couches (minimum 4h en conditions normales, 12h sur enduit neuf)." },
+        { t: "Enduits de lissage", d: "Sur plâtre neuf ou BA13, appliquer enduit en poudre (gypse) en 2 passes avec ponçage intermédiaire avant peinture." },
+      ],
+      schemas: [
+        {
+          title: "Système de peinture — Mur plâtre neuf", ref: "DTU 59.1 §3.2",
+          svg: `<svg viewBox="0 0 480 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:180px;">${peintureSchema()}</svg>`
+        }
+      ],
+      tips: ["💡 Travaillez toujours dans le sens de la lumière naturelle pour ne pas laisser de traces de rouleau.", "💡 Enveloppez vos rouleaux dans du film alimentaire entre deux couches pour éviter qu'ils sèchent."],
+      warnings: ["🚨 Les peintures glycéro (à l'huile) émettent des COV nocifs. Ventiler largement et porter un masque FFP2 lors de l'application."],
+      tuto: [
+        { emoji: "🧹", title: "Préparez la pièce", text: "Couvrez les meubles et le sol avec des bâches. Posez du scotch de masquage sur plinthes et contours. <strong>Décrochez les plaques d'interrupteurs.</strong> Dépoussiérez les murs avec un chiffon sec." },
+        { emoji: "🔧", title: "Réparez les défauts", text: "Grattez les zones qui cloquent. Rebouchez fissures (mastic) et trous (enduit de rebouchage). Poncez une fois sec, grain 80 puis 120. <strong>Dépoussiérez ensuite</strong> — étape cruciale souvent oubliée." },
+        { emoji: "🧴", title: "Lessivez", text: "Si les murs sont anciens : lessivez avec de la lessive Saint-Marc diluée. Rincez à l'eau claire. Sur cuisine ou salle de bain : dégraissez. Laissez sécher 2h. Cette étape garantit l'accrochage." },
+        { emoji: "🎨", title: "Appliquez le primaire", text: "Sur plâtre neuf ou BA13 : appliquez un <strong>fixateur primaire</strong> au rouleau. Sur bois : primaire d'accrochage. Le primaire sèche en 1-2h et garantit une bonne adhérence." },
+        { emoji: "🖌️", title: "Peignez en ordre", text: "Toujours dans cet ordre : <strong>plafond d'abord</strong>, puis murs, puis boiseries. Sur chaque surface : coupez les bords au pinceau, puis roulez en W et passes croisées. Attendez 4h entre couches." },
+        { emoji: "✨", title: "La 2ème couche", text: "Poncez légèrement à sec (grain 220) les coulures. Dépoussiérez. Appliquez la 2ème couche. <strong>Deux couches fines valent mieux qu'une couche épaisse</strong> qui coulera." },
+        { emoji: "🧽", title: "Nettoyage et finitions", text: "Retirez le scotch <strong>avant séchage complet</strong> en tirant à 45°. Nettoyez les outils à l'eau (peinture acrylique) ou au white-spirit (glycéro). Remontez les plaques. Remettez les meubles après 48h." }
+      ],
+    }
+  },
+  {
+    id: 'isolation', emoji: '🧊', name: 'Isolation',
+    dtu: 'DTU 45.1 / 45.2 / RE2020',
+    color: '#3498DB', colorBg: 'rgba(52,152,219,0.1)',
+    free: false,
+    desc: 'Isolation thermique et acoustique des murs, plafonds, combles et planchers. Conformité RE2020, résistances thermiques et règles de mise en œuvre.',
+    chips: ['Laine de verre','Ouate','ITE','ITI','RE2020','Pont thermique'],
+    chapters: 16,
+    content: {
+      intro: "L'isolation est le poste le plus rentable d'une rénovation énergétique. Le DTU 45.1 (laines minérales) et le DTU 45.2 (polystyrène) définissent les règles de mise en œuvre. La RE2020 fixe les seuils de performance.",
+      rules: [
+        { t: "Résistance thermique minimale (RE2020)", d: "Murs : R ≥ 3,7 m².K/W. Plancher bas : R ≥ 3 m².K/W. Toiture/combles : R ≥ 6 m².K/W. Plancher haut : R ≥ 4,5 m².K/W." },
+        { t: "Traitement des ponts thermiques", d: "Les ponts thermiques linéiques doivent être réduits. Utiliser rupteurs de ponts thermiques au niveau des planchers intermédiaires et balcons." },
+        { t: "Pare-vapeur côté chaud", d: "Le pare-vapeur (Sd ≥ 18m) se pose <strong>côté intérieur (chaud)</strong> de l'isolant. Erreur fréquente = condensation dans la paroi." },
+        { t: "Lame d'air ventilée", d: "En ITE bardage ou isolation sous toiture, prévoir une lame d'air ventilée de 2cm minimum entre isolant et parement extérieur." },
+        { t: "Continuité de l'isolation", d: "L'enveloppe isolante doit être continue. Chaque percement (gaine, tuyau) doit être rebouché et traité pour éviter les infiltrations d'air." },
+      ],
+      schemas: [
+        {
+          title: "Coupe mur — Isolation Thermique par l'Intérieur (ITI)", ref: "DTU 45.1 §4.1",
+          svg: `<svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:220px;">${isolSchema()}</svg>`
+        }
+      ],
+      tips: ["💡 Avant d'isoler, traitez toujours les infiltrations d'eau et l'humidité. Une isolation posée sur un mur humide est inefficace et dangereuse.", "💡 Pour les combles perdus, privilégiez la ouate de cellulose soufflée : excellent rapport qualité/prix et empreinte carbone faible."],
+      warnings: ["🚨 Isolation des combles aménagés : ne jamais négliger la ventilation. Prévoir des entrées d'air en bas de versant et sorties en faîtage."],
+      tuto: [
+        { emoji: "📊", title: "Diagnostiquez vos pertes", text: "Identifiez vos points faibles par ordre de rentabilité : <strong>combles (30% des pertes)</strong>, murs (25%), fenêtres (15%), plancher bas (10%). Un bilan thermique gratuit est disponible via France Renov." },
+        { emoji: "🛒", title: "Choisissez votre isolant", text: "Combles perdus : <strong>ouate de cellulose soufflée</strong> ou laine de verre rouleaux. Murs par l'intérieur : laine de roche + BA13. Plancher bas : laine de verre entre solives." },
+        { emoji: "🧹", title: "Préparez le support", text: "Vérifiez qu'il n'y a pas d'humidité ni de moisissures. Traitez avant d'isoler. Bouchez les trous avec de la mousse PU. Un mur humide isolé = catastrophe assurée." },
+        { emoji: "🔧", title: "Posez les rails", text: "Fixez des rails ou montants métalliques tous les 60cm sur le mur. L'épaisseur des rails doit correspondre à l'épaisseur d'isolant choisie. Vérifiez l'aplomb avec un niveau." },
+        { emoji: "🧊", title: "Installez l'isolant", text: "Coupez l'isolant légèrement plus grand (1-2cm) pour qu'il tienne serré. Portez masque, lunettes et gants pour la laine minérale. Posez la face kraft vers l'intérieur (côté chaud)." },
+        { emoji: "🟡", title: "Posez le pare-vapeur", text: "Posez un <strong>pare-vapeur (Sd 18m minimum)</strong> côté chaud, remontez de 10cm sur les murs. Scotchez tous les joints avec du ruban d'étanchéité. Un pare-vapeur mal jointoyé = humidité et moisissures." },
+        { emoji: "🧱", title: "Fermez avec le parement", text: "Vissez les plaques BA13 sur l'ossature, joints à bander. Passez les gaines électriques dans les fourreaux avant de fermer. Une fois fermé, plus de retour arrière possible." }
+      ],
+    }
+  },
+  {
+    id: 'plomberie', emoji: '🚿', name: 'Plomberie',
+    dtu: 'DTU 60.1 / 60.11 / 60.32',
+    color: '#2980B9', colorBg: 'rgba(41,128,185,0.1)',
+    free: false,
+    desc: 'Canalisations d\'eau froide et chaude, évacuations, ventilation des réseaux. Matériaux agréés, pentes, diamètres et essais d\'étanchéité.',
+    chips: ['PER','PVC','Cuivre','Siphon','Pente 2%','Essai pression'],
+    chapters: 18,
+    content: {
+      intro: "Le DTU 60.1 régit les canalisations en cuivre, le DTU 60.32 les réseaux en plastique (PER, PVC). Ces normes définissent les diamètres, pentes, matériaux et tests obligatoires.",
+      rules: [
+        { t: "Pente minimale des évacuations", d: "Pente ≥ <strong>2% (2cm/m)</strong> pour les évacuations horizontales, 3% recommandé. En-dessous = dépôts et bouchons assurés." },
+        { t: "Essai de pression", d: "Toute installation d'eau sous pression doit être testée à <strong>1,5 × la pression de service</strong> (soit généralement 1,5 bar) pendant 30 min avant fermeture des gaines." },
+        { t: "Fourreaux obligatoires", d: "Toute canalisation traversant une dalle, un mur ou une cloison doit être protégée dans un fourreau lui permettant de se dilater librement." },
+        { t: "Calorifugeage", d: "Canalisations d'eau chaude en volume non chauffé (garage, combles) : calorifugeage avec épaisseur ≥ diamètre de la canalisation." },
+        { t: "Disconnecteur EA", d: "Tout raccordement entre le réseau d'eau potable et un circuit non potable (arrosage, piscine) doit être protégé par un disconnecteur agréé." },
+      ],
+      schemas: [
+        {
+          title: "Schéma réseau eau froide/chaude — Principe", ref: "DTU 60.11 §3.1",
+          svg: `<svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:220px;">${plombSchema()}</svg>`
+        }
+      ],
+      tips: ["💡 Installez des vannes d'arrêt par zone (salle de bain, cuisine) pour faciliter les interventions futures sans tout couper.", "💡 Étiquetez toutes vos canalisations couleur bleu (EF) / rouge (EC) pour une maintenance aisée."],
+      warnings: ["🚨 Les travaux sur gaz doivent OBLIGATOIREMENT être réalisés par un professionnel certifié QualiPAC ou RGE GazPro. Interdit aux particuliers."],
+      tuto: [
+        { emoji: "🗺️", title: "Schématisez votre réseau", text: "Dessinez sur papier le plan de votre réseau : arrivées eau froide et chaude, évacuations. Identifiez la vanne générale. Photographiez votre installation existante. Connaître son installation = éviter 90% des mauvaises surprises." },
+        { emoji: "🔧", title: "Choisissez vos matériaux", text: "Pour les alimentations : <strong>PER (rouge=chaud, bleu=froid)</strong> si vous débutez. Pour les évacuations : PVC gris. Diamètres : 32 (lavabo), 40 (douche), 100 (WC). Achetez 10% de plus que calculé." },
+        { emoji: "⚡", title: "Coupez l'eau et vidangez", text: "Fermez la vanne générale. Ouvrez tous les robinets pour vider les tuyaux. Coupez l'alimentation électrique du chauffe-eau 30 min avant. <strong>Ne coupez jamais une canalisation sous pression.</strong>" },
+        { emoji: "✂️", title: "Posez les alimentations", text: "Coupez le PER à la longueur voulue. Passez les câbles dans des fourreaux colorés. Raccordez avec des raccords à sertir. <strong>Posez des vannes d'arrêt</strong> sous chaque évier, derrière chaque WC." },
+        { emoji: "📐", title: "Posez les évacuations", text: "Respectez une <strong>pente de 2cm par mètre</strong> minimum. Coupez le PVC à la scie égoïne, ébavurez. Nettoyez + colle PVC, assemblez en tournant d'un quart de tour. Attendez 30 min avant tout test." },
+        { emoji: "🚿", title: "Raccordez les appareils", text: "Équipez chaque appareil d'un siphon. Raccordez les flexibles à la main + un quart de tour. Posez des joints neufs. Vérifiez chaque siphon correctement emboîté." },
+        { emoji: "🧪", title: "Testez l'étanchéité", text: "Rouvrez l'eau progressivement. Inspectez <strong>chaque raccord</strong> avec une lampe et du papier absorbant. Toute trace = à refaire. Faites un test à 1,5 bar pendant 30 min avant de fermer les cloisons." }
+      ],
+    }
+  },
+  {
+    id: 'elec', emoji: '⚡', name: 'Électricité',
+    dtu: 'NF C 15-100',
+    color: '#F39C12', colorBg: 'rgba(243,156,18,0.1)',
+    free: false,
+    desc: 'Installation électrique conforme à la norme NF C 15-100. Tableau, circuits, prises, éclairage, mise à la terre et Consuel.',
+    chips: ['Tableau','Disjoncteur','DDR 30mA','Mise à la terre','Consuel','Section câble'],
+    chapters: 20,
+    content: {
+      intro: "La norme NF C 15-100 est la bible de l'électricité domestique française. Elle définit les règles pour toutes les installations basse tension dans les locaux d'habitation.",
+      rules: [
+        { t: "Circuits séparés obligatoires", d: "La norme impose des circuits dédiés pour : cuisine (3 circuits min), lave-linge, four, lave-vaisselle, chauffe-eau, éclairage (1 circuit / 8 points), prises (1 circuit / 8 prises)." },
+        { t: "DDR 30mA en tête", d: "Chaque circuit doit être protégé par un interrupteur différentiel 30mA. Le tableau doit comporter plusieurs DDR répartissant les circuits." },
+        { t: "Sections des câbles", d: "Éclairage : 1,5mm². Prises 16A : 2,5mm². Plaques de cuisson : 6mm². Chauffe-eau : 2,5mm² (20A) ou 4mm² (25A)." },
+        { t: "Liaisons équipotentielles", d: "Dans salles de bain et cuisine, une liaison équipotentielle doit relier toutes les masses métalliques (baignoire, canalisations, boiler). Câble 6mm² vert/jaune." },
+        { t: "Attestation Consuel", d: "Toute installation neuve ou rénovation complète doit recevoir un <strong>visa Consuel</strong> avant mise en service par le distributeur." },
+      ],
+      schemas: [
+        {
+          title: "Schéma unifilaire — Tableau résidentiel type", ref: "NF C 15-100 §4.4",
+          svg: `<svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:240px;">${elecSchema()}</svg>`
+        }
+      ],
+      tips: ["💡 Planifiez vos circuits AVANT de fermer les murs. Prévoyez toujours 20% de réserve dans le tableau.", "💡 Utilisez un testeur de prise pour vérifier polarité, mise à la terre et continuité avant tout branchement."],
+      warnings: ["🚨 Ne jamais travailler sur une installation sous tension. Consigner l'installation ET vérifier l'absence de tension avec un VAT avant toute intervention."],
+      tuto: [
+        { emoji: "📋", title: "Planifiez vos circuits", text: "Dessinez le plan de chaque pièce avec tous vos besoins. Répartissez en circuits séparés : éclairage, prises, cuisine (x3 mini), lave-linge, four, chauffe-eau. <strong>Prévoyez 20% de réserve</strong> dans le tableau." },
+        { emoji: "🛒", title: "Achetez le bon matériel", text: "Câble 1,5mm pour l'éclairage, <strong>2,5mm</strong> pour les prises 16A, 6mm pour la plaque de cuisson. Gaine ICTA obligatoire dans les cloisons. Disjoncteurs et DDR 30mA de marque sérieuse." },
+        { emoji: "🔌", title: "Tirez les câbles", text: "Tracez les saignées à la meuleuse. Passez les câbles dans des gaines ICTA. Agrafez les gaines tous les 50cm. Laissez <strong>20cm de mou</strong> dans chaque boîte. Pas de jonctions hors boîtes." },
+        { emoji: "🔲", title: "Posez les appareillages", text: "Raccordez selon le code couleur : marron = phase, bleu = neutre, vert-jaune = terre. Sur les prises : phase à droite, neutre à gauche, terre en haut. <strong>Ne jamais serrer un fil sans cosses.</strong>" },
+        { emoji: "⚡", title: "Câblez le tableau", text: "Coupez le disjoncteur général. Câblez d'abord les DDR, ensuite les disjoncteurs dessous. Repérez chaque disjoncteur avec une étiquette. La liaison équipotentielle principale (6mm vert-jaune) relie toutes les masses métalliques." },
+        { emoji: "🧪", title: "Testez avant de fermer", text: "Branchez un testeur sur chaque prise. LED verte = OK. Testez chaque interrupteur. <strong>Ne fermez jamais une cloison avec un câble non vérifié.</strong>" },
+        { emoji: "📜", title: "Faites viser par le Consuel", text: "Toute installation neuve nécessite un <strong>visa Consuel</strong> avant mise en service. Un contrôleur visite et appose son visa. Sans visa, Enedis ne branche pas votre compteur. Budget : ~130€." }
+      ],
+    }
+  },
+  {
+    id: 'menuiseries', emoji: '🚪', name: 'Menuiseries',
+    dtu: 'DTU 36.1 / 36.2 / 36.5',
+    color: '#8B6914', colorBg: 'rgba(139,105,20,0.1)',
+    free: false,
+    desc: 'Pose de fenêtres, portes et volets. Calfeutrement, étanchéité à l\'air et à l\'eau, compribande et réglages selon DTU 36.1 et 36.5.',
+    chips: ['Compribande','RAL','Calfeutrement','Seuil PMR','Cote de feuillure','Uw ≤ 1,3'],
+    chapters: 11,
+    content: {
+      intro: "Le DTU 36.1 (menuiseries bois) et DTU 36.5 (menuiseries PVC/alu) encadrent la pose des fenêtres et portes. L'étanchéité à l'air et à l'eau est l'enjeu majeur.",
+      rules: [
+        { t: "Compribande obligatoire", d: "La compribande (mousse pré-comprimée imprégnée) doit être posée côté extérieur sur tout le pourtour du cadre avant pose, conformément au DTU 36.5." },
+        { t: "Jeux de pose", d: "Jeu périphérique entre dormant et gros-œuvre : <strong>min 5mm, max 15mm</strong>. Rempli de mousse PU expansive côté intérieur, compribande côté extérieur." },
+        { t: "Performance thermique RE2020", d: "Valeur Uw ≤ <strong>1,3 W/m².K</strong> pour les nouvelles fenêtres en rénovation. Uw ≤ 1,0 pour les constructions neuves (RE2020)." },
+        { t: "Seuil PMR", d: "En rénovation, les seuils de portes d'entrée doivent permettre le passage d'un fauteuil roulant : chanfrein ≤ 20mm et ressaut ≤ 2cm." },
+        { t: "Essai perméabilité à l'air", d: "Les bâtiments BBC et RT2012/RE2020 doivent justifier d'un test de perméabilité à l'air (blower door) Q4Pa ≤ 0,6 m³/h.m² pour les maisons." },
+      ],
+      schemas: [
+        {
+          title: "Coupe horizontale — Pose fenêtre en applique", ref: "DTU 36.5 §4.2",
+          svg: `<svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:200px;">${menuSchema()}</svg>`
+        }
+      ],
+      tips: ["💡 Posez toujours vos fenêtres sur des cales de réglage pour maintenir l'aplomb et l'équerrage avant fixation définitive.", "💡 Vérifiez le sens d'ouverture et la hauteur de poignée (90-105 cm) avant commande chez le fabricant."],
+      warnings: ["🚨 Une fenêtre mal posée sans compribande ni calfeutrement = pont thermique, infiltrations et condensation garantis dans les 2 ans."],
+      tuto: [
+        { emoji: "📐", title: "Mesurez correctement", text: "Mesurez la <strong>feuillure</strong> en 3 points (haut, milieu, bas pour la largeur). Retenez la plus petite mesure. Commandez avec 1-2cm de jeu de chaque côté. Vérifiez le sens d'ouverture avant commande." },
+        { emoji: "🔨", title: "Déposez l'ancien", text: "Retirez appui, volets, stores. Découpez les scellements au cutter. Sortez le dormant. Nettoyez les feuillures des restes de plâtre et mousse ancienne." },
+        { emoji: "🟠", title: "Posez la compribande", text: "Collez la <strong>compribande</strong> sur tout le pourtour extérieur du dormant avant pose. Elle assure l'étanchéité à l'eau. Sans elle : infiltrations garanties en quelques années." },
+        { emoji: "📏", title: "Callez et ajustez", text: "Posez des cales plastiques réglables sous les pieds du dormant. Ajustez jusqu'à ce que le dormant soit <strong>d'aplomb, d'équerre et de niveau</strong>. Vérifiez avec un niveau à bulle dans les deux sens." },
+        { emoji: "🔩", title: "Fixez le dormant", text: "Percez et chevillez dans le gros oeuvre à travers le dormant, avec des vis longues (120-160mm). Minimum 2 fixations par côté. Serrez progressivement en vérifiant l'aplomb." },
+        { emoji: "💛", title: "Calfeutrez", text: "Intérieur : mousse PU expansive dans le jeu. Extérieur : la compribande est recouverte d'un joint silicone. Enduisez les tableaux au plâtre ou mortier." },
+        { emoji: "⚙️", title: "Réglez les ouvrants", text: "Montez les ouvrants et réglez les charnières pour que le joint soit bien comprimé partout. Une fenêtre bien réglée se ferme sans forcer. Huilez les mécanismes une fois par an." }
+      ],
+    }
+  },
+  {
+    id: 'chauffage', emoji: '🔥', name: 'Chauffage',
+    dtu: 'DTU 65.11 / 65.14 / DTU 45.10',
+    color: '#E74C3C', colorBg: 'rgba(231,76,60,0.1)',
+    free: false,
+    desc: 'Installation de chauffage central eau chaude, plancher chauffant, pompe à chaleur et radiateurs selon les DTU et normes RE2020.',
+    chips: ['PAC','Plancher chauffant','Radiateur','Ballon tampon','Régulation','P1','P2'],
+    chapters: 15,
+    content: {
+      intro: "Le DTU 65.11 (planchers chauffants eau chaude) et le DTU 65.14 (installations de génie climatique) encadrent les systèmes de chauffage. La performance énergétique et la sécurité sont primordiales.",
+      rules: [
+        { t: "Puissance de chauffe", d: "Le dimensionnement doit être calculé selon la méthode Th-CE ou la norme EN 12831. Un surdimensionnement nuit à l'efficacité et provoque des court-cycles." },
+        { t: "Plancher chauffant — espacement tubes", d: "Pas d'espacement des tubes entre <strong>100 et 300mm</strong>. Température de surface ≤ 29°C (zones d'occupation), ≤ 35°C (salle de bain)." },
+        { t: "Vase d'expansion", d: "Tout circuit fermé doit comporter un vase d'expansion correctement dimensionné, une soupape de sécurité tarée à 3 bar et un manomètre." },
+        { t: "Équilibrage du réseau", d: "Chaque circuit ou radiateur doit être équilibré hydrauliquement (robinets d'équilibrage) pour une distribution homogène de la chaleur." },
+        { t: "Régulation obligatoire", d: "Depuis 2017, tout système de chauffage doit comporter une régulation par programmateur ou thermostat (directive ErP 2009/125/CE)." },
+      ],
+      schemas: [
+        {
+          title: "Schéma hydraulique — PAC + plancher chauffant + radiateurs", ref: "DTU 65.14 §5.1",
+          svg: `<svg viewBox="0 0 480 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:230px;">${chauffSchema()}</svg>`
+        }
+      ],
+      tips: ["💡 Une PAC air/eau bien dimensionnée (COP ≥ 3,5) peut diviser votre facture de chauffage par 3 par rapport à une chaudière électrique.", "💡 Purgez vos radiateurs chaque début de saison de chauffe pour éliminer l'air et optimiser les performances."],
+      warnings: ["🚨 Les chaudières à gaz ou fioul doivent être entretenues chaque année par un professionnel certifié. Obligation légale — article R224-41-12 Code de l'environnement."],
+      tuto: [
+        { emoji: "📊", title: "Calculez vos besoins", text: "Règle simple : <strong>100W par m2 bien isolé, 150W si isolation moyenne</strong>. Exemple : maison 100m2 = 10-15 kW. Surdimensionné = court-cycles et usure. Sous-dimensionné = inconfort." },
+        { emoji: "🗺️", title: "Schématisez le réseau", text: "Dessinez la position de la chaudière/PAC, du ballon tampon, de la nourrice, et de chaque radiateur ou boucle. Ce schéma vous servira lors de la mise en route et pour toute intervention future." },
+        { emoji: "🔧", title: "Posez les tuyaux", text: "Pour le multicouche : coupez à la pince, calibrez, raccords à sertir. <strong>Posez des vannes d'arrêt sur chaque départ de circuit.</strong> Purgeurs automatiques en points hauts." },
+        { emoji: "🌡️", title: "Installez le plancher chauffant", text: "Posez la natte isolante. Fixez les tubes sur les agrafes tous les 50cm. Raccordez à la nourrice. Montez en pression à 3 bars pour test <strong>avant de couler la chape.</strong>" },
+        { emoji: "⚙️", title: "Raccordez la source de chaleur", text: "Raccordez les circuits aller et retour. Installez le <strong>vase d'expansion</strong>, la soupape 3 bars, le manomètre, le purgeur. Remplissez le circuit à 1,5 bar eau froide." },
+        { emoji: "🔄", title: "Équilibrez et purgez", text: "Purgez chaque radiateur un par un. Réglez les robinets d'équilibrage : radiateurs proches plus fermés, lointains plus ouverts. Vérifiez que la température est homogène." },
+        { emoji: "📱", title: "Programmez la régulation", text: "Configurez votre thermostat : descente de nuit à 17°C, relance 1h avant le lever. Chaque degré de moins = 7% d'économies. Faites contrôler l'installation par un chauffagiste avant la 1ère saison." }
+      ],
+    }
+  },
+  {
+    id: 'couverture', emoji: '🏠', name: 'Couverture',
+    dtu: 'DTU 40.11 / 40.14 / 40.21 / 40.35',
+    color: '#16A085', colorBg: 'rgba(22,160,133,0.1)',
+    free: false,
+    desc: 'Pose de tuiles, ardoises, zinc et couvertures métalliques. Pentes minimales, recouvrements, sous-toiture, faîtage et noues selon les DTU.',
+    chips: ['Tuile','Ardoise','Zinc','Sous-toiture','Noue','Faîtage','Pente'],
+    chapters: 13,
+    content: {
+      intro: "La toiture est la première protection du bâtiment. Les DTU 40.xx définissent les règles pour chaque type de couverture. La pente est le critère principal de dimensionnement.",
+      rules: [
+        { t: "Pentes minimales par matériau", d: "Tuiles mécaniques : ≥ 25%. Tuiles plates : ≥ 40%. Ardoises : ≥ 35%. Zinc joint debout : ≥ 3%. Bac acier : ≥ 7%." },
+        { t: "Sous-toiture", d: "Obligatoire selon DTU 40.14 pour toutes les couvertures. Écran HPV (Haute Perméabilité à la Vapeur) posé sur les chevrons avant litelage." },
+        { t: "Recouvrement des ardoises", d: "Recouvrement ≥ <strong>couverture / 3</strong> pour les ardoises. En pratique : minimum 8cm sur le dessus de l'ardoise inférieure." },
+        { t: "Faîtage ventilé", d: "Le faîtage doit être ventilé : tuiles de faîtière sur mortier ou à sec avec closoir en aluminium aéré selon le DTU applicable." },
+        { t: "Noues et solins", d: "Les noues (rencontre de deux versants) et les solins (jonction avec mur, cheminée) doivent être en zinc ou plomb laminé. Étanchéité par recouvrement ≥ 15cm." },
+      ],
+      schemas: [
+        {
+          title: "Coupe verticale toiture — Tuile avec sous-toiture HPV", ref: "DTU 40.21 §4.3",
+          svg: `<svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:220px;">${couvertureSchema()}</svg>`
+        }
+      ],
+      tips: ["💡 Commencez toujours la dépose d'une toiture ancienne en été : les journées sèches limitent les risques d'infiltration pendant les travaux.", "💡 Remplacez le liteau de faîtage et les liteaux de rive à chaque réfection, même s'ils semblent sains."],
+      warnings: ["🚨 Toute intervention sur toiture impose port du harnais anti-chute et latte de couvreur. Les accidents de toiture sont la 1ère cause de mortalité sur chantier."],
+      tuto: [
+        { emoji: "🔍", title: "Inspectez la charpente", text: "Montez dans les combles et inspectez chaque pièce : <strong>fissures, pourriture, humidité, insectes</strong>. Poussez un tournevis dans le bois — s'il s'enfonce facilement, le bois est pourri. Traitez ou remplacez avant de poser la couverture." },
+        { emoji: "📏", title: "Mesurez et commandez", text: "Mesurez chaque versant (longueur x largeur). Calculez le recouvrement selon votre matériau. Comptez toujours <strong>10% de casse et découpes</strong>. Commandez en une seule fois pour garantir le même lot de teinte." },
+        { emoji: "⛑️", title: "Sécurisez le chantier", text: "Installez un <strong>harnais antichute relié à un point d'ancrage certifié</strong> avant de monter. Posez des échafaudages avec garde-corps. Utilisez une latte de couvreur. Les accidents de toiture sont mortels." },
+        { emoji: "🧹", title: "Déposez l'ancienne couverture", text: "Commencez par le faîtage, descendez vers les égouts. Retirez les éléments dans des bacs (ne jetez pas du toit). Inspectez et remplacez les liteaux pourris. Posez la <strong>sous-toiture HPV</strong> sur les chevrons." },
+        { emoji: "📐", title: "Liteautez", text: "Posez les liteaux perpendiculairement aux chevrons. L'espacement dépend du <strong>pureau de votre tuile</strong> indiqué par le fabricant. Vérifiez l'alignement avec un cordeau." },
+        { emoji: "🏛️", title: "Posez les tuiles", text: "Commencez par les tuiles de rive gauche, remontez vers le faîtage rangée par rangée. Coupez à la meuleuse. <strong>Ne marchez que sur les liteaux</strong>, jamais sur les tuiles." },
+        { emoji: "🔧", title: "Finissez faîtage et noues", text: "Posez les closoirs ventilés avant les tuiles faîtières. Raccordez les solins (zinc ou plomb) contre les murs avec recouvrement de 15cm minimum. Scellez les faîtières au mortier ou à sec." }
+      ],
+    }
+  }
+];
+
+// ═══════════════════════════════
+//  STATE
+// ═══════════════════════════════
+let state = {
+  user: null, // null = not logged in
+  plan: 'free', // 'free' or 'pro'
+  currentFilter: 'all',
+  selectedPlan: 'monthly',
+  currentCatId: null,
+  currentChapter: 0,
+  doneChapters: {} // { catId: Set of chapter indices }
+};
+
+// ═══════════════════════════════
+//  SVG SCHEMAS
+// ═══════════════════════════════
+function epiSchema() {
+  return `
+    <text x="20" y="30" font-family="DM Sans, sans-serif" font-size="11" fill="#0F0F10" font-weight="600">Équipements obligatoires sur chantier</text>
+    ${epiItem(30, 55, '⛑️', 'Casque de chantier', 'EN 397')}
+    ${epiItem(130, 55, '🥽', 'Lunettes protection', 'EN 166')}
+    ${epiItem(230, 55, '😷', 'Masque FFP2', 'EN 149')}
+    ${epiItem(330, 55, '🧤', 'Gants manutention', 'EN 388')}
+    ${epiItem(30, 125, '🦺', 'Gilet haute-visib.', 'EN 20471')}
+    ${epiItem(130, 125, '👢', 'Chaussures S3', 'EN ISO 20345')}
+    ${epiItem(230, 125, '🔊', 'Protège-oreilles', 'EN 352 > 85dB')}
+    ${epiItem(330, 125, '🩱', 'Harnais (hauteur)', 'EN 361')}
+  `;
+}
+function epiItem(x, y, emoji, label, ref) {
+  return `
+    <rect x="${x}" y="${y}" width="90" height="58" rx="8" fill="white" stroke="rgba(201,147,58,0.3)" stroke-width="1"/>
+    <text x="${x+45}" y="${y+22}" font-size="18" text-anchor="middle">${emoji}</text>
+    <text x="${x+45}" y="${y+38}" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="#1C1C1E">${label}</text>
+    <text x="${x+45}" y="${y+52}" font-family="DM Mono, monospace" font-size="7.5" text-anchor="middle" fill="#C9933A">${ref}</text>
+  `;
+}
+function trashSchema() {
+  const types = [
+    {col:'#E8E8E8', label:'Béton/Briques', emoji:'🧱'},
+    {col:'#D4E8D4', label:'Bois/Palettes', emoji:'🪵'},
+    {col:'#D4D4E8', label:'Plâtre/BA13', emoji:'🧱'},
+    {col:'#E8E4D4', label:'Métaux', emoji:'⚙️'},
+    {col:'#FFD4D4', label:'Déchets dangereux', emoji:'☣️'},
+  ];
+  return types.map((t, i) => `
+    <rect x="${20 + i*88}" y="20" width="78" height="110" rx="8" fill="${t.col}" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+    <text x="${20+i*88+39}" y="52" font-size="22" text-anchor="middle">${t.emoji}</text>
+    <text x="${20+i*88+39}" y="80" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#1C1C1E" font-weight="600">${t.label.split('/')[0]}</text>
+    <text x="${20+i*88+39}" y="93" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#555">${t.label.split('/')[1]||''}</text>
+    <rect x="${20+i*88+10}" y="105" width="58" height="16" rx="4" fill="rgba(0,0,0,0.07)"/>
+    <text x="${20+i*88+39}" y="116" font-family="DM Mono" font-size="7" text-anchor="middle" fill="#333">Benne dédiée</text>
+  `).join('');
+}
+function placoSchema() {
+  return `
+    <text x="20" y="28" font-family="DM Sans" font-size="11" fill="#0F0F10" font-weight="600">Coupe verticale — Cloison BA13 sur ossature métallique</text>
+    <!-- Dalle sol -->
+    <rect x="40" y="175" width="400" height="30" rx="0" fill="#C8B89A"/>
+    <text x="240" y="195" font-family="DM Sans" font-size="9" text-anchor="middle" fill="#555">Dalle béton</text>
+    <!-- Rail sol -->
+    <rect x="180" y="166" width="120" height="10" rx="2" fill="#778899"/>
+    <text x="240" y="162" font-family="DM Sans" font-size="9" text-anchor="middle" fill="#778899">Rail bas (UW)</text>
+    <!-- Montant gauche -->
+    <rect x="190" y="70" width="12" height="96" rx="2" fill="#8899AA"/>
+    <text x="175" y="130" font-family="DM Sans" font-size="8" text-anchor="end" fill="#445">Montant (CW) 60cm i/a</text>
+    <!-- Montant droit -->
+    <rect x="278" y="70" width="12" height="96" rx="2" fill="#8899AA"/>
+    <!-- Laine isolante -->
+    <rect x="203" y="70" width="74" height="96" rx="0" fill="rgba(200,220,255,0.6)"/>
+    <text x="240" y="120" font-family="DM Sans" font-size="9" text-anchor="middle" fill="#445">Laine 45mm</text>
+    <!-- Plaques -->
+    <rect x="170" y="60" width="22" height="116" rx="2" fill="#F0EDE8" stroke="#CCC" stroke-width="1"/>
+    <text x="145" y="118" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="#333">BA13</text>
+    <rect x="288" y="60" width="22" height="116" rx="2" fill="#F0EDE8" stroke="#CCC" stroke-width="1"/>
+    <text x="325" y="118" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="#333">BA13</text>
+    <!-- Vis -->
+    <circle cx="181" cy="85" r="2.5" fill="#C9933A"/><circle cx="181" cy="110" r="2.5" fill="#C9933A"/>
+    <circle cx="181" cy="135" r="2.5" fill="#C9933A"/><circle cx="181" cy="160" r="2.5" fill="#C9933A"/>
+    <circle cx="299" cy="85" r="2.5" fill="#C9933A"/><circle cx="299" cy="110" r="2.5" fill="#C9933A"/>
+    <circle cx="299" cy="135" r="2.5" fill="#C9933A"/><circle cx="299" cy="160" r="2.5" fill="#C9933A"/>
+    <!-- Rail plafond -->
+    <rect x="180" y="56" width="120" height="10" rx="2" fill="#778899"/>
+    <!-- Jeu bas -->
+    <line x1="170" y1="172" x2="192" y2="172" stroke="#E74C3C" stroke-width="1.5" stroke-dasharray="3"/>
+    <text x="158" y="172" font-family="DM Mono" font-size="8" fill="#E74C3C" text-anchor="end">5mm</text>
+    <!-- Cote -->
+    <line x1="150" y1="60" x2="150" y2="175" stroke="#C9933A" stroke-width="1"/>
+    <line x1="145" y1="60" x2="155" y2="60" stroke="#C9933A" stroke-width="1"/>
+    <line x1="145" y1="175" x2="155" y2="175" stroke="#C9933A" stroke-width="1"/>
+    <text x="125" y="120" font-family="DM Mono" font-size="8" fill="#C9933A" text-anchor="middle">H libre</text>
+    <!-- Legend -->
+    <rect x="330" y="60" width="10" height="10" fill="rgba(200,220,255,0.6)" stroke="#CCC"/>
+    <text x="344" y="70" font-family="DM Sans" font-size="8.5" fill="#333">Laine acoustique</text>
+    <rect x="330" y="80" width="10" height="10" fill="#8899AA"/>
+    <text x="344" y="90" font-family="DM Sans" font-size="8.5" fill="#333">Ossature CW</text>
+    <rect x="330" y="100" width="10" height="10" fill="#F0EDE8" stroke="#CCC"/>
+    <text x="344" y="110" font-family="DM Sans" font-size="8.5" fill="#333">Plaque BA13</text>
+  `;
+}
+function solSchema() {
+  const layers = [
+    {y:20, h:28, col:'#C4A882', label:'Parquet chêne (14mm)', ref:''},
+    {y:50, h:14, col:'#E8E8D8', label:'Sous-couche acoustique (3mm)', ref:''},
+    {y:66, h:22, col:'#D0D8E0', label:'Chape allégée (40mm)', ref:''},
+    {y:90, h:20, col:'rgba(200,220,255,0.7)', label:'Isolation phonique (10mm)', ref:''},
+    {y:112, h:30, col:'#BCADC0', label:'Dalle béton (≥120mm)', ref:''},
+    {y:144, h:16, col:'#B0A090', label:'Remblai / Terre', ref:''},
+  ];
+  return `
+    <text x="20" y="18" font-family="DM Sans" font-size="11" fill="#0F0F10" font-weight="600">Stratigraphie — Pose parquet flottant</text>
+    ${layers.map((l,i) => `
+      <rect x="40" y="${l.y+10}" width="240" height="${l.h}" fill="${l.col}" stroke="rgba(0,0,0,0.1)" stroke-width="0.5"/>
+      <text x="295" y="${l.y + l.h/2 + 14}" font-family="DM Sans" font-size="8.5" fill="#333">${l.label}</text>
+      <line x1="280" y1="${l.y + l.h/2 + 10}" x2="292" y2="${l.y + l.h/2 + 10}" stroke="#C9933A" stroke-width="0.8"/>
+    `).join('')}
+    <line x1="35" y1="20" x2="35" y2="160" stroke="#C9933A" stroke-width="1.5"/>
+    <text x="28" y="94" font-family="DM Mono" font-size="8" fill="#C9933A" text-anchor="middle" transform="rotate(-90,28,94)">~160mm total</text>
+  `;
+}
+function carrelageSchema() {
+  return `
+    <text x="20" y="28" font-family="DM Sans" font-size="11" fill="#0F0F10" font-weight="600">Coupe mur — Carrelage mural zone humide (douche)</text>
+    <!-- Mur support -->
+    <rect x="40" y="40" width="60" height="150" fill="#C8C0B8" stroke="#AAA" stroke-width="0.5"/>
+    <text x="70" y="120" font-family="DM Sans" font-size="9" text-anchor="middle" fill="#555">Mur béton</text>
+    <!-- Ragréage -->
+    <rect x="100" y="40" width="16" height="150" fill="#DDD8C8"/>
+    <text x="108" y="195" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#888">Ragr.</text>
+    <!-- Étanchéité -->
+    <rect x="116" y="40" width="8" height="150" fill="#2980B9" opacity="0.7"/>
+    <text x="120" y="205" font-family="DM Sans" font-size="7.5" text-anchor="middle" fill="#2980B9">SPEC1</text>
+    <!-- Colle C2TES -->
+    <rect x="124" y="40" width="14" height="150" fill="#E8E0C8"/>
+    <text x="131" y="213" font-family="DM Sans" font-size="7.5" text-anchor="middle" fill="#8B6914">C2TES1</text>
+    <!-- Carrelage -->
+    <rect x="138" y="40" width="30" height="47" fill="#E8F4F8" stroke="#C0D8E0" stroke-width="1"/>
+    <rect x="138" y="90" width="30" height="47" fill="#E8F4F8" stroke="#C0D8E0" stroke-width="1"/>
+    <rect x="138" y="140" width="30" height="47" fill="#E8F4F8" stroke="#C0D8E0" stroke-width="1"/>
+    <text x="153" y="67" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="#333">Grès</text>
+    <text x="153" y="80" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#888">cérame</text>
+    <!-- Joint vertical -->
+    <rect x="168" y="40" width="4" height="150" fill="#E8D890"/>
+    <!-- Legenda -->
+    <text x="200" y="60" font-family="DM Sans" font-size="9" fill="#555">① Support mur / béton</text>
+    <text x="200" y="80" font-family="DM Sans" font-size="9" fill="#555">② Ragréage + primaire</text>
+    <text x="200" y="100" font-family="DM Sans" font-size="9" fill="#2980B9">③ Étanchéité SPEC 1 (2 couches)</text>
+    <text x="200" y="120" font-family="DM Sans" font-size="9" fill="#8B6914">④ Colle C2TES1 au peigne</text>
+    <text x="200" y="140" font-family="DM Sans" font-size="9" fill="#333">⑤ Carreaux grès cérame</text>
+    <text x="200" y="160" font-family="DM Sans" font-size="9" fill="#C9933A">⑥ Joint époxy (hydrofuge)</text>
+    <rect x="188" y="50" width="8" height="8" fill="#C8C0B8"/><rect x="188" y="70" width="8" height="8" fill="#DDD8C8"/><rect x="188" y="90" width="8" height="8" fill="#2980B9" opacity="0.7"/><rect x="188" y="110" width="8" height="8" fill="#E8E0C8"/><rect x="188" y="130" width="8" height="8" fill="#E8F4F8" stroke="#C0D8E0"/><rect x="188" y="150" width="8" height="8" fill="#E8D890"/>
+  `;
+}
+function peintureSchema() {
+  const layers = [
+    {col:'#F2EFE8', h:20, label:'Finition acrylique mat (2 couches)'},
+    {col:'#E8E4DC', h:16, label:'Enduit de lissage fin (ponçage)'},
+    {col:'#DDD8CC', h:16, label:'Primaire / sous-couche'},
+    {col:'#D0CCBF', h:20, label:'Enduit plâtre (plâtre neuf)'},
+    {col:'#C8C0B2', h:30, label:'Support maçonnerie / BA13'},
+  ];
+  return `
+    <text x="20" y="18" font-family="DM Sans" font-size="11" fill="#0F0F10" font-weight="600">Système peinture — Mur plâtre neuf (DTU 59.1)</text>
+    ${layers.map((l,i) => {
+      const y = 28 + layers.slice(0,i).reduce((s,x)=>s+x.h,0);
+      return `
+        <rect x="40" y="${y}" width="200" height="${l.h}" fill="${l.col}" stroke="rgba(0,0,0,0.08)"/>
+        <text x="255" y="${y + l.h/2 + 4}" font-family="DM Sans" font-size="8.5" fill="#333">${l.label}</text>
+        <line x1="240" y1="${y + l.h/2}" x2="252" y2="${y + l.h/2}" stroke="#C9933A" stroke-width="0.8"/>
+      `;
+    }).join('')}
+  `;
+}
+function isolSchema() {
+  return `
+    <text x="20" y="28" font-family="DM Sans" font-size="11" fill="#0F0F10" font-weight="600">Coupe mur ITI — Laine minérale sur rail</text>
+    <rect x="40" y="45" width="55" height="145" fill="#B8B0A8" stroke="#999" stroke-width="0.5"/>
+    <text x="67" y="125" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#555">Mur ext.</text>
+    <rect x="95" y="45" width="60" height="145" fill="rgba(200,220,255,0.7)"/>
+    <text x="125" y="125" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="#2980B9">Laine 100mm</text>
+    <text x="125" y="138" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#2980B9">R=2,65 m².K/W</text>
+    <rect x="155" y="45" width="8" height="145" fill="#FFD700" opacity="0.8"/>
+    <text x="159" y="205" font-family="DM Sans" font-size="7.5" text-anchor="middle" fill="#8B7000">PV</text>
+    <rect x="163" y="45" width="22" height="145" fill="#F0EDE8" stroke="#CCC"/>
+    <text x="174" y="125" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#333">BA13</text>
+    <text x="230" y="65" font-family="DM Sans" font-size="9" fill="#555">① Mur existant</text>
+    <text x="230" y="85" font-family="DM Sans" font-size="9" fill="#2980B9">② Laine minérale (R≥3.7)</text>
+    <text x="230" y="105" font-family="DM Sans" font-size="9" fill="#8B7000">③ Pare-vapeur Sd≥18m</text>
+    <text x="230" y="125" font-family="DM Sans" font-size="9" fill="#333">④ Plaque BA13 (parement)</text>
+    <rect x="218" y="56" width="8" height="8" fill="#B8B0A8"/><rect x="218" y="76" width="8" height="8" fill="rgba(200,220,255,0.7)"/><rect x="218" y="96" width="8" height="8" fill="#FFD700" opacity="0.8"/><rect x="218" y="116" width="8" height="8" fill="#F0EDE8" stroke="#CCC"/>
+    <!-- Flèche froid/chaud -->
+    <text x="55" y="200" font-family="DM Sans" font-size="8.5" fill="#3498DB">❄️ Ext.</text>
+    <text x="165" y="200" font-family="DM Sans" font-size="8.5" fill="#E74C3C">🔥 Int.</text>
+  `;
+}
+function plombSchema() {
+  return `
+    <text x="20" y="28" font-family="DM Sans" font-size="11" fill="#0F0F10" font-weight="600">Réseau EF/EC — Schéma de principe</text>
+    <!-- Compteur eau -->
+    <rect x="20" y="100" width="50" height="30" rx="6" fill="#E8E8E8" stroke="#AAA"/>
+    <text x="45" y="118" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#333">Compteur</text>
+    <!-- Vanne GV -->
+    <circle cx="95" cy="115" r="9" fill="white" stroke="#2980B9" stroke-width="2"/>
+    <text x="95" y="128" font-family="DM Sans" font-size="7.5" text-anchor="middle" fill="#2980B9">VG</text>
+    <!-- EF ligne -->
+    <line x1="70" y1="115" x2="200" y2="115" stroke="#3498DB" stroke-width="3"/>
+    <text x="145" y="108" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#3498DB">EF</text>
+    <!-- Chauffe eau -->
+    <rect x="200" y="90" width="55" height="50" rx="8" fill="#FFE8D0" stroke="#E67E22" stroke-width="1.5"/>
+    <text x="227" y="112" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#E67E22">Ballon</text>
+    <text x="227" y="124" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#E67E22">ECS</text>
+    <!-- EC ligne -->
+    <line x1="255" y1="115" x2="400" y2="115" stroke="#E74C3C" stroke-width="3"/>
+    <text x="325" y="108" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#E74C3C">EC</text>
+    <!-- Points de puisage -->
+    ${[['WC',310,75,'#3498DB'],['Lavabo',360,75,'#E74C3C'],['Douche',410,75,'#E74C3C'],['Cuisine',310,160,'#3498DB']].map(([n,x,y,c]) => `
+      <circle cx="${x}" cy="${y}" r="12" fill="white" stroke="${c}" stroke-width="1.5"/>
+      <text x="${x}" y="${y+4}" font-family="DM Sans" font-size="7" text-anchor="middle" fill="${c}">${n}</text>
+      <line x1="${x}" y1="${y < 115 ? y+12 : y-12}" x2="${x}" y2="115" stroke="${c}" stroke-width="1.5" stroke-dasharray="${c==='#3498DB'?'4':'0'}"/>
+    `).join('')}
+    <!-- Pente évacuation -->
+    <line x1="100" y1="170" x2="400" y2="185" stroke="#27AE60" stroke-width="2"/>
+    <text x="250" y="200" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="#27AE60">➘ Évacuation pente ≥ 2% (20mm/m)</text>
+    <text x="250" y="213" font-family="DM Mono" font-size="7.5" text-anchor="middle" fill="#888">Ø110mm EU · Ø100mm EU WC · Ø40mm EV</text>
+  `;
+}
+function elecSchema() {
+  return `
+    <text x="20" y="28" font-family="DM Sans" font-size="11" fill="#0F0F10" font-weight="600">Tableau électrique résidentiel — Schéma unifilaire simplifié</text>
+    <!-- Disjoncteur général -->
+    <rect x="40" y="50" width="50" height="30" rx="5" fill="#1C1C1E" stroke="#C9933A" stroke-width="1.5"/>
+    <text x="65" y="63" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#C9933A">Disjonteur</text>
+    <text x="65" y="74" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#E0E0E0">60A général</text>
+    <!-- Bus -->
+    <line x1="90" y1="65" x2="440" y2="65" stroke="#333" stroke-width="3"/>
+    <!-- DDR 1 -->
+    ${ddrBox(110, 'DDR 1', '30mA', ['Éclairage','Prises salon','Prises chambre'], '#3498DB')}
+    <!-- DDR 2 -->
+    ${ddrBox(230, 'DDR 2', '30mA', ['Cuisine ×3','Lave-linge','Lave-vaisselle'], '#E74C3C')}
+    <!-- DDR 3 -->
+    ${ddrBox(350, 'DDR 3', '30mA', ['Chauffe-eau','Four', 'Plaque cuisson'], '#F39C12')}
+  `;
+}
+function ddrBox(x, name, ma, circuits, color) {
+  return `
+    <rect x="${x}" y="75" width="100" height="22" rx="5" fill="${color}" opacity="0.85"/>
+    <text x="${x+50}" y="88" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="white" font-weight="600">${name} ${ma}</text>
+    <line x1="${x+50}" y1="65" x2="${x+50}" y2="97" stroke="${color}" stroke-width="2"/>
+    ${circuits.map((c, i) => `
+      <rect x="${x+10}" y="${110+i*28}" width="80" height="22" rx="4" fill="white" stroke="${color}" stroke-width="1"/>
+      <text x="${x+50}" y="${124+i*28}" font-family="DM Sans" font-size="7.5" text-anchor="middle" fill="#333">${c}</text>
+      <line x1="${x+50}" y1="${97+i*13}" x2="${x+50}" y2="${110+i*28}" stroke="${color}" stroke-width="1" stroke-dasharray="3"/>
+    `).join('')}
+  `;
+}
+function menuSchema() {
+  return `
+    <text x="20" y="28" font-family="DM Sans" font-size="11" fill="#0F0F10" font-weight="600">Coupe horizontale — Pose fenêtre en applique extérieure</text>
+    <!-- Mur -->
+    <rect x="30" y="45" width="80" height="130" fill="#C8B89A"/>
+    <text x="70" y="115" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="#555">Gros œuvre</text>
+    <!-- ITE -->
+    <rect x="110" y="45" width="30" height="130" fill="rgba(200,220,255,0.8)"/>
+    <text x="125" y="100" font-family="DM Sans" font-size="7.5" text-anchor="middle" fill="#2980B9">ITE</text>
+    <!-- Compribande -->
+    <rect x="140" y="45" width="10" height="130" fill="#FF8C00" opacity="0.7"/>
+    <text x="145" y="185" font-family="DM Sans" font-size="7" text-anchor="middle" fill="#E67E22">Compri</text>
+    <!-- Dormant -->
+    <rect x="150" y="55" width="25" height="110" fill="#8B6914"/>
+    <text x="162" y="115" font-family="DM Sans" font-size="8" text-anchor="middle" fill="white">Dom</text>
+    <!-- Ouvrant -->
+    <rect x="175" y="65" width="18" height="90" fill="#A0805A"/>
+    <!-- Vitrage -->
+    <rect x="193" y="65" width="35" height="90" fill="#B8E4F8" stroke="#88C8E8" stroke-width="1"/>
+    <text x="210" y="115" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="#2980B9">DV</text>
+    <!-- Joint mousse int -->
+    <rect x="228" y="65" width="8" height="90" fill="#FFD700" opacity="0.8"/>
+    <!-- Plâtre int -->
+    <rect x="236" y="45" width="30" height="130" fill="#EDE8DF"/>
+    <text x="251" y="115" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="#555">Plâtre</text>
+    <!-- Cotes -->
+    <line x1="140" y1="185" x2="228" y2="185" stroke="#C9933A" stroke-width="1"/>
+    <text x="184" y="198" font-family="DM Mono" font-size="8" text-anchor="middle" fill="#C9933A">Feuillure</text>
+    <!-- Légende -->
+    <rect x="300" y="55" width="10" height="10" fill="#FF8C00" opacity="0.7"/><text x="315" y="65" font-family="DM Sans" font-size="8.5" fill="#333">Compribande</text>
+    <rect x="300" y="75" width="10" height="10" fill="#B8E4F8" stroke="#88C8E8"/><text x="315" y="85" font-family="DM Sans" font-size="8.5" fill="#333">Double vitrage</text>
+    <rect x="300" y="95" width="10" height="10" fill="#FFD700" opacity="0.8"/><text x="315" y="105" font-family="DM Sans" font-size="8.5" fill="#333">Mousse PU</text>
+    <rect x="300" y="115" width="10" height="10" fill="rgba(200,220,255,0.8)"/><text x="315" y="125" font-family="DM Sans" font-size="8.5" fill="#333">Isolation ext.</text>
+  `;
+}
+function chauffSchema() {
+  return `
+    <text x="20" y="28" font-family="DM Sans" font-size="11" fill="#0F0F10" font-weight="600">Schéma hydraulique — PAC + Plancher chauffant + Radiateurs</text>
+    <!-- PAC -->
+    <rect x="20" y="90" width="70" height="60" rx="8" fill="#2980B9" opacity="0.85"/>
+    <text x="55" y="117" font-family="DM Sans" font-size="9" text-anchor="middle" fill="white" font-weight="600">PAC</text>
+    <text x="55" y="130" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#D4E8FF">Air/Eau</text>
+    <!-- Ballon tampon -->
+    <rect x="130" y="75" width="50" height="80" rx="25" fill="#E8F0F8" stroke="#3498DB" stroke-width="2"/>
+    <text x="155" y="117" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#2980B9">Tampon</text>
+    <text x="155" y="130" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#2980B9">200L</text>
+    <!-- Nourrice -->
+    <rect x="220" y="100" width="80" height="25" rx="5" fill="#C9933A" opacity="0.8"/>
+    <text x="260" y="116" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="white">Nourrice départ</text>
+    <rect x="220" y="155" width="80" height="25" rx="5" fill="#8B6914" opacity="0.8"/>
+    <text x="260" y="171" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="white">Nourrice retour</text>
+    <!-- Circuits -->
+    <rect x="330" y="55" width="70" height="30" rx="6" fill="#E8D4D4" stroke="#E74C3C" stroke-width="1.5"/>
+    <text x="365" y="74" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="#E74C3C">Radiateurs</text>
+    <rect x="330" y="110" width="70" height="30" rx="6" fill="#D4E4FF" stroke="#3498DB" stroke-width="1.5"/>
+    <text x="365" y="129" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="#2980B9">Plancher</text>
+    <text x="365" y="141" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="#2980B9">chauffant</text>
+    <rect x="330" y="165" width="70" height="30" rx="6" fill="#D4F4D4" stroke="#27AE60" stroke-width="1.5"/>
+    <text x="365" y="183" font-family="DM Sans" font-size="8.5" text-anchor="middle" fill="#27AE60">ECS</text>
+    <!-- Liaisons -->
+    <line x1="90" y1="120" x2="130" y2="120" stroke="#E74C3C" stroke-width="2.5"/>
+    <line x1="180" y1="115" x2="220" y2="112" stroke="#E74C3C" stroke-width="2"/>
+    <line x1="300" y1="112" x2="330" y2="70" stroke="#E74C3C" stroke-width="1.5"/>
+    <line x1="300" y1="112" x2="330" y2="125" stroke="#3498DB" stroke-width="1.5"/>
+    <line x1="300" y1="112" x2="330" y2="180" stroke="#27AE60" stroke-width="1.5"/>
+    <line x1="180" y1="150" x2="220" y2="163" stroke="#3498DB" stroke-width="1.5" stroke-dasharray="4"/>
+    <!-- Legend retour -->
+    <text x="30" y="210" font-family="DM Sans" font-size="8.5" fill="#E74C3C">──── Départ chaud</text>
+    <text x="140" y="210" font-family="DM Sans" font-size="8.5" fill="#3498DB">- - - Retour froid</text>
+  `;
+}
+function couvertureSchema() {
+  return `
+    <text x="20" y="28" font-family="DM Sans" font-size="11" fill="#0F0F10" font-weight="600">Coupe versant toiture — Tuile + Sous-toiture HPV</text>
+    <!-- Charpente -->
+    <rect x="40" y="160" width="400" height="25" rx="0" fill="#8B6914" opacity="0.8"/>
+    <text x="240" y="178" font-family="DM Sans" font-size="9" text-anchor="middle" fill="white">Chevrons (charpente)</text>
+    <!-- Sous-toiture HPV -->
+    <rect x="40" y="144" width="400" height="14" fill="#90EE90" opacity="0.8"/>
+    <text x="470" y="154" font-family="DM Sans" font-size="8.5" fill="#27AE60">  HPV</text>
+    <!-- Liteaux -->
+    <rect x="80" y="126" width="20" height="18" fill="#A07840"/>
+    <rect x="170" y="118" width="20" height="26" fill="#A07840"/>
+    <rect x="260" y="110" width="20" height="34" fill="#A07840"/>
+    <rect x="350" y="102" width="20" height="42" fill="#A07840"/>
+    <text x="80" y="150" font-family="DM Sans" font-size="7.5" text-anchor="middle" fill="#8B6914">Liteau</text>
+    <!-- Tuiles -->
+    <ellipse cx="100" cy="118" rx="40" ry="14" fill="#CC6633" stroke="#AA4422" stroke-width="1"/>
+    <ellipse cx="190" cy="110" rx="40" ry="14" fill="#CC6633" stroke="#AA4422" stroke-width="1"/>
+    <ellipse cx="280" cy="102" rx="40" ry="14" fill="#CC6633" stroke="#AA4422" stroke-width="1"/>
+    <ellipse cx="370" cy="94" rx="40" ry="14" fill="#CC6633" stroke="#AA4422" stroke-width="1"/>
+    <text x="100" y="122" font-family="DM Sans" font-size="8" text-anchor="middle" fill="white">Tuile mécanique</text>
+    <!-- Recouvrement cote -->
+    <line x1="80" y1="90" x2="160" y2="90" stroke="#C9933A" stroke-width="1"/>
+    <line x1="140" y1="90" x2="220" y2="90" stroke="#E74C3C" stroke-width="1.5" stroke-dasharray="4"/>
+    <text x="160" y="84" font-family="DM Mono" font-size="8" text-anchor="middle" fill="#C9933A">Recouv. min.</text>
+    <!-- Faîtage -->
+    <polygon points="440,45 460,70 420,70" fill="#884422"/>
+    <text x="440" y="85" font-family="DM Sans" font-size="8" text-anchor="middle" fill="#884422">Faîtière</text>
+    <!-- Angle pente -->
+    <text x="55" y="200" font-family="DM Mono" font-size="8.5" fill="#C9933A">Pente ≥ 25% (tuiles méc.)</text>
+    <text x="55" y="215" font-family="DM Mono" font-size="8.5" fill="#27AE60">HPV = Haute Perméabilité Vapeur</text>
+  `;
+}
+
+// ═══════════════════════════════
+//  RENDER CATEGORIES
+// ═══════════════════════════════
+function renderCategories(filter = 'all') {
+  const grid = document.getElementById('cat-grid');
+  let cats = CATEGORIES;
+  if (filter === 'free') cats = cats.filter(c => c.free);
+  if (filter === 'pro') cats = cats.filter(c => !c.free);
+  grid.innerHTML = cats.map(cat => {
+    const locked = !cat.free && state.plan === 'free';
+    const done = state.doneChapters[cat.id];
+    const totalCh = cat.content.schemas.length + cat.content.rules.length + 4; // intro+tips+warn+checklist+schemas+rules
+    const doneCt = done ? done.size : 0;
+    const pct = doneCt > 0 ? Math.round((doneCt / totalCh) * 100) : 0;
+    const progressBar = doneCt > 0 ? `
+      <div style="margin:0 24px 12px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+          <span style="font-size:0.7rem;color:var(--slate);">Progression</span>
+          <span style="font-size:0.7rem;color:var(--gold);font-weight:600;">${pct}%</span>
+        </div>
+        <div style="height:4px;background:var(--border);border-radius:2px;">
+          <div style="height:4px;width:${pct}%;background:linear-gradient(90deg,var(--gold),var(--gold-light));border-radius:2px;"></div>
+        </div>
+      </div>` : '';
+    return `
+      <div class="cat-card ${locked ? 'locked' : ''}" onclick="openCat('${cat.id}')">
+        <div class="cat-card-top">
+          <div class="cat-emoji-wrap" style="background:${cat.colorBg};">${cat.emoji}</div>
+          <span class="cat-lock ${cat.free ? 'free' : 'pro'}">${cat.free ? '✓ Gratuit' : '★ Pro'}</span>
+        </div>
+        <div class="cat-body">
+          <div class="cat-name">${cat.name}</div>
+          <div class="cat-dtu">${cat.dtu}</div>
+          <div class="cat-desc">${cat.desc}</div>
+          <div class="cat-chips">${cat.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
+        </div>
+        ${progressBar}
+        <div class="cat-footer">
+          <div class="cat-chapters"><strong>${totalCh}</strong> chapitres${doneCt>0?` · <span style="color:var(--sage);">${doneCt} vus</span>`:''}</div>
+          <div class="cat-arrow">${locked ? '🔒' : doneCt>0 ? '▶' : '→'}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function filterCats(f, btn) {
+  state.currentFilter = f;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderCategories(f);
+}
+
+// ═══════════════════════════════
+//  OPEN CATEGORY MODAL
+// ═══════════════════════════════
+function openCat(id) {
+  const cat = CATEGORIES.find(c => c.id === id);
+  if (!cat) return;
+  const locked = !cat.free && state.plan === 'free';
+  state.currentCatId = id;
+  state.currentChapter = 0;
+  if (!state.doneChapters[id]) state.doneChapters[id] = new Set();
+
+  const modal = document.getElementById('modal-content');
+
+  if (locked) {
+    modal.innerHTML = `
+      <div class="ch-modal-header" style="padding-bottom:16px;border-bottom:1px solid var(--border);">
+        <button class="ch-modal-back" onclick="closeCatModal()">✕</button>
+        <div class="ch-modal-title-wrap">
+          <div class="ch-modal-cat-name">${cat.emoji} ${cat.name}</div>
+          <div class="ch-modal-subtitle">${cat.dtu}</div>
+        </div>
+        <div class="cat-lock pro">Pro</div>
+      </div>
+      <div style="text-align:center;padding:48px 24px;">
+        <div style="font-size:52px;margin-bottom:16px;">🔒</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;margin-bottom:12px;">Contenu réservé Pro</div>
+        <p style="color:var(--slate);font-size:0.88rem;line-height:1.7;max-width:380px;margin:0 auto 24px;">Débloquez tous les schémas, règles DTU et guides pour <strong>${cat.name}</strong> et toutes les autres catégories Pro.</p>
+        <button class="btn-xl primary" style="width:100%;justify-content:center;" onclick="openPayment('monthly');closeCatModal()">🚀 Passer à Pro — 9,90€/mois</button>
+        <div style="margin-top:10px;font-size:0.75rem;color:var(--slate);">Sans engagement · Résiliable à tout moment</div>
+      </div>
+    `;
+  } else {
+    const chapters = buildChapters(cat);
+    renderCatModal(cat, chapters, 0);
+  }
+  document.getElementById('cat-modal').classList.add('open');
+}
+
+// ── Build chapters list from content ──
+function buildChapters(cat) {
+  const c = cat.content;
+  const chapters = [];
+
+  chapters.push({
+    type: 'intro', icon: '📖', label: 'Introduction',
+    render: () => `
+      <div class="ch-card-type-badge intro">📖 Introduction</div>
+      <div class="ch-card-h2">${cat.name}</div>
+      <p style="margin-bottom:16px;">${c.intro}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;">${cat.chips.map(ch=>`<span class="chip">${ch}</span>`).join('')}</div>
+      <div class="ch-tip-mobile"><span class="tip-ico">💡</span><p><strong>Comment naviguer ?</strong> Utilisez le bouton <em>Suivant</em> en bas, ou touchez une étiquette en haut pour sauter à un chapitre.</p></div>
+    `
+  });
+
+  // ── Tuto pas à pas ──
+  if (c.tuto && c.tuto.length) {
+    chapters.push({
+      type: 'tuto', icon: '🛠️', label: 'Tuto pas à pas',
+      render: () => `
+        <div class="ch-card-type-badge tuto">🛠️ Tuto débutant</div>
+        <div class="ch-card-h2">Comment faire, étape par étape</div>
+        <p style="font-size:0.82rem;color:var(--slate);margin-bottom:16px;line-height:1.6;">Vous ne savez pas par où commencer ? Suivez ce guide pas à pas, rédigé pour quelqu'un qui n'a jamais fait ça.</p>
+        <div>
+          ${c.tuto.map((step, i) => `
+            <div class="tuto-step">
+              <div class="tuto-step-left">
+                <div class="tuto-step-emoji">${step.emoji}</div>
+                <div class="tuto-step-line"></div>
+              </div>
+              <div class="tuto-step-right">
+                <div class="tuto-step-num">Étape ${i+1}</div>
+                <div class="tuto-step-title">${step.title}</div>
+                <div class="tuto-step-text">${step.text}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `
+    });
+  }
+
+  c.schemas.forEach((s) => {
+    chapters.push({
+      type: 'schema', icon: '📐', label: 'Schéma',
+      render: () => `
+        <div class="ch-card-type-badge schema">📐 Schéma technique</div>
+        <div class="ch-card-h2">${s.title}</div>
+        <div style="background:var(--cream);border-radius:12px;padding:12px;border:1px solid var(--border);">
+          <div style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gold);margin-bottom:10px;">Réf. ${s.ref}</div>
+          ${s.svg}
+        </div>
+      `
+    });
+  });
+
+  c.rules.forEach((r, i) => {
+    chapters.push({
+      type: 'rule', icon: '📋', label: `Règle ${i+1}`,
+      render: () => `
+        <div class="ch-card-type-badge rule">📋 Règle DTU ${i+1}/${c.rules.length}</div>
+        <div class="ch-rule-card">
+          <div class="ch-rule-number">${i+1}</div>
+          <div class="ch-rule-title">${r.t}</div>
+          <div class="ch-rule-body">${r.d}</div>
+        </div>
+        ${i < c.rules.length-1 ? `<p style="font-size:0.75rem;color:var(--slate);margin-top:12px;text-align:center;">Suivant → <em>${c.rules[i+1].t}</em></p>` : ''}
+      `
+    });
+  });
+
+  chapters.push({
+    type: 'tip', icon: '💡', label: 'Conseils',
+    render: () => `
+      <div class="ch-card-type-badge tip">💡 Conseils pratiques</div>
+      <div class="ch-card-h2">Les bons gestes</div>
+      ${c.tips.map(t => `<div class="ch-tip-mobile"><span class="tip-ico">💡</span><p>${t.replace(/^💡\s*/,'')}</p></div>`).join('')}
+    `
+  });
+
+  chapters.push({
+    type: 'warn', icon: '⚠️', label: 'Attention',
+    render: () => `
+      <div class="ch-card-type-badge warn">⚠️ Mises en garde</div>
+      <div class="ch-card-h2">À ne pas négliger</div>
+      ${c.warnings.map(w => `<div class="ch-warn-mobile"><span class="tip-ico">🚨</span><p>${w.replace(/^🚨\s*/,'')}</p></div>`).join('')}
+    `
+  });
+
+  chapters.push({
+    type: 'check', icon: '✅', label: 'Checklist',
+    render: () => `
+      <div class="ch-card-type-badge check">✅ Checklist</div>
+      <div class="ch-card-h2">Avant de commencer</div>
+      <div id="ch-checklist">
+        ${c.rules.map((r,i) => `
+          <div class="ch-checklist-item" id="chk-${i}" onclick="toggleCheck(${i})">
+            <div class="ch-checkbox" id="chkbox-${i}"></div>
+            <span class="ch-check-label">${r.t}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div style="margin-top:20px;background:var(--gold-pale);border-radius:14px;padding:16px;border:1px solid var(--border);">
+        <div style="font-size:0.85rem;font-weight:700;margin-bottom:6px;">📥 PDF imprimable</div>
+        <p style="font-size:0.8rem;color:var(--slate);margin-bottom:12px;line-height:1.5;">Téléchargez cette checklist complète.</p>
+        <button onclick="state.plan==='pro'?showToast('📥 Checklist téléchargée !'):openPayment('monthly')" style="width:100%;padding:11px;border-radius:10px;border:none;background:var(--charcoal);color:var(--cream);font-weight:700;font-size:0.85rem;cursor:pointer;">
+          ${state.plan==='pro'?'📥 Télécharger PDF':'🔒 Disponible en Pro'}
+        </button>
+      </div>
+    `
+  });
+
+  return chapters;
+}
+
+function toggleCheck(i) {
+  const item = document.getElementById(`chk-${i}`);
+  const box  = document.getElementById(`chkbox-${i}`);
+  if (!item || !box) return;
+  const was = item.classList.contains('checked');
+  item.classList.toggle('checked', !was);
+  box.textContent = was ? '' : '✓';
+}
+
+function renderCatModal(cat, chapters, chIdx) {
+  state.currentChapter = chIdx;
+  const done = state.doneChapters[cat.id] || new Set();
+  done.add(chIdx);
+  state.doneChapters[cat.id] = done;
+  const total = chapters.length;
+  const pct = Math.round((done.size / total) * 100);
+  const isLast = chIdx === total - 1;
+  const modal = document.getElementById('modal-content');
+
+  modal.innerHTML = `
+    <div class="ch-modal-header">
+      <button class="ch-modal-back" onclick="closeCatModal()">✕</button>
+      <div class="ch-modal-title-wrap">
+        <div class="ch-modal-cat-name">${cat.emoji} ${cat.name}</div>
+        <div class="ch-modal-subtitle">${done.size} / ${total} chapitres · ${pct}% complété</div>
+      </div>
+      <div class="cat-lock ${cat.free?'free':'pro'}" style="flex-shrink:0;">${cat.free?'Gratuit':'Pro'}</div>
+    </div>
+
+    <div class="ch-global-progress">
+      <div class="ch-global-bar-track">
+        <div class="ch-global-bar-fill" style="width:${pct}%"></div>
+      </div>
+      <div class="ch-global-bar-labels">
+        <span>${cat.dtu}</span>
+        <span>${pct}%</span>
+      </div>
+    </div>
+
+    <div class="ch-pills-wrap" id="ch-pills-row">
+      ${chapters.map((ch, i) => `
+        <button class="ch-pill ${i===chIdx?'active':''} ${done.has(i)&&i!==chIdx?'done':''}"
+          onclick="goToChapter('${cat.id}', ${i})" id="pill-${i}">
+          ${done.has(i)&&i!==chIdx?'<span class="pill-check">✓</span> ':''}${ch.icon} ${ch.label}
+        </button>
+      `).join('')}
+    </div>
+
+    <div class="ch-card-outer">
+      <div class="ch-card">
+        <div class="ch-card-band"></div>
+        <div class="ch-card-body" id="ch-card-body">
+          ${chapters[chIdx].render()}
+        </div>
+      </div>
+    </div>
+
+    <div class="ch-bottom-nav">
+      <button class="ch-btn-prev" onclick="goToChapter('${cat.id}', ${chIdx-1})" ${chIdx===0?'disabled':''}>←</button>
+      ${isLast
+        ? `<button class="ch-btn-next done-btn" onclick="showToast('🎉 Guide terminé ! Bravo !')">🎉 Guide terminé !</button>`
+        : `<button class="ch-btn-next" onclick="goToChapter('${cat.id}', ${chIdx+1})">Suivant — ${chapters[chIdx+1].icon} ${chapters[chIdx+1].label} →</button>`
+      }
+    </div>
+  `;
+
+  setTimeout(() => {
+    const pill = document.getElementById(`pill-${chIdx}`);
+    if (pill) pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    modal.scrollTop = 0;
+  }, 50);
+}
+
+function goToChapter(catId, idx) {
+  const cat = CATEGORIES.find(c => c.id === catId);
+  if (!cat) return;
+  const chapters = buildChapters(cat);
+  if (idx < 0 || idx >= chapters.length) return;
+  renderCatModal(cat, chapters, idx);
+}
+
+function closeCatModal(e) {
+  if (!e || e.target === document.getElementById('cat-modal')) {
+    document.getElementById('cat-modal').classList.remove('open');
+  }
+  renderCategories(state.currentFilter);
+}
+
+
+// ═══════════════════════════════
+//  AUTH
+// ═══════════════════════════════
+function openAuth(tab = 'login') {
+  switchAuthTab(tab);
+  document.getElementById('auth-modal').classList.add('open');
+}
+function closeAuthModal(e) {
+  if (!e || e.target === document.getElementById('auth-modal')) {
+    document.getElementById('auth-modal').classList.remove('open');
+  }
+}
+function closeAuthModal() { document.getElementById('auth-modal').classList.remove('open'); }
+
+function switchAuthTab(tab) {
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+  const area = document.getElementById('auth-form-area');
+  if (tab === 'login') {
+    area.innerHTML = `
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="votre@email.fr"></div>
+      <div class="form-group"><label class="form-label">Mot de passe</label><input class="form-input" type="password" placeholder="••••••••"></div>
+      <button class="form-submit" onclick="doLogin()">Se connecter</button>
+      <div class="auth-or">ou</div>
+      <p style="text-align:center;font-size:0.8rem;color:var(--slate);">Pas encore de compte ? <a href="#" onclick="switchAuthTab('register')" style="color:var(--gold);font-weight:600;">S'inscrire gratuitement</a></p>
+    `;
+  } else {
+    area.innerHTML = `
+      <div class="form-group"><label class="form-label">Prénom</label><input class="form-input" type="text" placeholder="Jean-Paul"></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="votre@email.fr"></div>
+      <div class="form-group"><label class="form-label">Mot de passe</label><input class="form-input" type="password" placeholder="••••••••"></div>
+      <button class="form-submit" onclick="doRegister()">Créer mon compte gratuit</button>
+      <p style="text-align:center;font-size:0.75rem;color:var(--slate);margin-top:12px;">En créant un compte, vous acceptez les <a href="#" style="color:var(--gold);">CGU</a> et la <a href="#" style="color:var(--gold);">politique de confidentialité</a>.</p>
+    `;
+  }
+}
+
+function doLogin() {
+  state.user = 'Jean-Paul';
+  state.plan = 'free';
+  closeAuthModal();
+  updateNav();
+  showToast('👋 Bienvenue ! Vous êtes connecté en accès Gratuit.');
+  renderCategories(state.currentFilter);
+}
+
+function doRegister() {
+  state.user = 'Jean-Paul';
+  state.plan = 'free';
+  closeAuthModal();
+  updateNav();
+  showToast('🎉 Compte créé ! Bienvenue dans RénoGuide Pro.');
+  renderCategories(state.currentFilter);
+}
+
+function updateNav() {
+  const nav = document.getElementById('nav-area');
+  if (state.user) {
+    nav.innerHTML = `
+      <button class="nav-btn ghost" onclick="showPricing()">Tarifs</button>
+      <div class="user-badge">
+        <span class="dot ${state.plan}"></span>
+        ${state.user} — ${state.plan === 'pro' ? '⭐ Pro' : 'Gratuit'}
+      </div>
+      ${state.plan === 'free' ? `<button class="nav-btn primary" onclick="openPayment('monthly')">Passer Pro</button>` : ''}
+    `;
+  } else {
+    nav.innerHTML = `
+      <button class="nav-btn ghost" onclick="showPricing()">Tarifs</button>
+      <button class="nav-btn ghost" onclick="openAuth('login')">Connexion</button>
+      <button class="nav-btn primary" onclick="openAuth('register')">Commencer gratuitement</button>
+    `;
+  }
+}
+
+// ═══════════════════════════════
+//  PAYMENT
+// ═══════════════════════════════
+function openPayment(plan) {
+  state.selectedPlan = plan;
+  selectPlan(plan);
+  document.getElementById('pay-modal').classList.add('open');
+}
+function closePayModal(e) {
+  if (!e || e.target === document.getElementById('pay-modal')) {
+    document.getElementById('pay-modal').classList.remove('open');
+  }
+}
+function closePayModal() { document.getElementById('pay-modal').classList.remove('open'); }
+
+function selectPlan(p) {
+  state.selectedPlan = p;
+  document.getElementById('pp-monthly').classList.toggle('selected', p === 'monthly');
+  document.getElementById('pp-yearly').classList.toggle('selected', p === 'yearly');
+}
+
+function completePayment() {
+  if (!state.user) { state.user = 'Jean-Paul'; }
+  state.plan = 'pro';
+  document.getElementById('pay-modal').classList.remove('open');
+  updateNav();
+  showToast('🎉 Abonnement Pro activé ! Tous les guides sont débloqués.');
+  renderCategories(state.currentFilter);
+}
+
+// ═══════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════
+function showHome() {
+  document.getElementById('page-home').style.display = '';
+  document.getElementById('page-pricing').style.display = 'none';
+}
+function showPricing() {
+  document.getElementById('page-home').style.display = 'none';
+  document.getElementById('page-pricing').style.display = '';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ═══════════════════════════════
+//  TOAST
+// ═══════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ═══════════════════════════════
+//  INIT
+// ═══════════════════════════════
+renderCategories('all');
+</script>
+</body>
+</html>
